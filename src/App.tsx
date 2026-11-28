@@ -9,9 +9,12 @@ import BingoWinners from "./components/BingoWinners";
 import { playWinnerChime, stopWinnerChime, unlockWinnerChime } from "./services/bingoWinnerChime";
 import {
     announceBingoCall,
+    isRecordedVoiceSupported,
     isVoiceSupported,
+    testRecordedBingoVoice,
     stopBingoAnnouncement
 } from "./services/bingoSpeechService";
+import type { BingoVoiceSource } from "./services/bingoSpeechService";
 import "./styles/bingo.css";
 import PrintableCards from "./components/PrintableCards";
 import ActiveCards from "./components/ActiveCards";
@@ -19,6 +22,7 @@ import AboutBingo from "./components/AboutBingo";
 
 const STORAGE_KEY = "54321-bingo-called-numbers";
 const VOICE_STORAGE_KEY = "54321-bingo-voice-enabled";
+const VOICE_SOURCE_STORAGE_KEY = "54321-bingo-voice-source";
 const ACTIVE_CARDS_STORAGE_KEY = "54321-bingo-active-card-ids";
 const WINNER_BELL_KEY = "54321-bingo-winner-bell-enabled";
 const WINNER_LIMIT_ENABLED_KEY = "54321-bingo-winner-limit-enabled";
@@ -67,16 +71,19 @@ function loadWinnerLimitCount(): number {
     return 5;
 }
 
-function loadVoicePreference(): boolean {
-    const supported = isVoiceSupported();
-
-    if (!supported) {
-        return false;
+function loadVoiceSource(): BingoVoiceSource {
+    try {
+        const saved = localStorage.getItem(VOICE_SOURCE_STORAGE_KEY);
+        if (saved === "browser" || saved === "recorded") return saved;
+    } catch {
+        // Preferences remain usable when local storage is blocked.
     }
+    return isVoiceSupported() ? "browser" : "recorded";
+}
 
+function loadVoicePreference(): boolean {
     try {
         const saved = sessionStorage.getItem(VOICE_STORAGE_KEY);
-
         return saved === null ? true : saved !== "false";
     } catch {
         return true;
@@ -290,7 +297,18 @@ function App() {
         }
     }, [activeCardIds]);
 
-    const voiceSupported = isVoiceSupported();
+    const [voiceSource, setVoiceSource] = useState<BingoVoiceSource>(loadVoiceSource);
+    const [voiceTestMessage, setVoiceTestMessage] = useState("");
+    const [testingVoice, setTestingVoice] = useState(false);
+    const voiceSupported = voiceSource === "recorded" ? isRecordedVoiceSupported() : isVoiceSupported();
+
+    useEffect(() => {
+        try {
+            localStorage.setItem(VOICE_SOURCE_STORAGE_KEY, voiceSource);
+        } catch {
+            // Voice selection still works for this page.
+        }
+    }, [voiceSource]);
 
     const [voiceEnabled, setVoiceEnabled] =
         useState<boolean>(loadVoicePreference);
@@ -370,7 +388,17 @@ function App() {
             .filter(winner => !existingWinners.has(winner.cardId));
 
         setCalledNumbers(previous => [...previous, nextCall]);
-        if (voiceEnabled) announceBingoCall(nextCall);
+        // The winning number finishes speaking before the bell plays.
+        // With Voice Off, keep the original immediate-bell behavior.
+        if (voiceEnabled) {
+            announceBingoCall(
+                nextCall,
+                voiceSource,
+                newlyWinning.length > 0 && winnerBellEnabled
+                    ? () => playWinnerChime()
+                    : undefined
+            );
+        }
 
         if (calledNumbers.length === 74) {
             setCompletionPhase("final-number");
@@ -378,13 +406,13 @@ function App() {
         }
         if (newlyWinning.length > 0) {
             setCelebratingIds(newlyWinning.map(winner => winner.cardId));
-            if (winnerBellEnabled) playWinnerChime();
+            if (winnerBellEnabled && !voiceEnabled) playWinnerChime();
             setWinnerNotice(`BINGO! ${newlyWinning.map(winner => winner.cardId).join(", ")}`);
             setAutoRunning(false);
             return true;
         }
         return false;
-    }, [registeredCards, calledNumbers, voiceEnabled, winnerBellEnabled]);
+    }, [registeredCards, calledNumbers, voiceEnabled, voiceSource, winnerBellEnabled]);
 
     // Schedule one automatic call at a time.
     // A change to the game or interval resets the timer.
@@ -485,6 +513,20 @@ function App() {
         }
 
         setVoiceEnabled(!voiceEnabled);
+    }
+
+    async function handleTestRecordedVoice() {
+        if (testingVoice) return;
+        setVoiceTestMessage("");
+        setTestingVoice(true);
+        try {
+            await testRecordedBingoVoice();
+            setVoiceTestMessage("B-1 recorded announcement played successfully.");
+        } catch (error) {
+            setVoiceTestMessage(error instanceof Error ? error.message : "Recorded voice test failed.");
+        } finally {
+            setTestingVoice(false);
+        }
     }
 
     // Add one history entry per screen. Browser Back/Forward restores that screen.
@@ -692,6 +734,30 @@ function App() {
                             Register Active Cards
                         </button>
                     </div>
+                    <section className="bingo-voice-settings" aria-labelledby="bingo-voice-settings-heading">
+                        <h2 id="bingo-voice-settings-heading">Voice Announcements</h2>
+                        <p>Choose the announcement source before playing. Recorded Voice is useful on TVs without built-in browser speech.</p>
+                        <div className="bingo-voice-settings-controls">
+                            <label htmlFor="bingo-voice-source">Voice source</label>
+                            <select id="bingo-voice-source" value={voiceSource}
+                                onChange={event => {
+                                    stopBingoAnnouncement();
+                                    setVoiceSource(event.target.value as BingoVoiceSource);
+                                    setVoiceTestMessage("");
+                                }}>
+                                <option value="browser">Browser Speech</option>
+                                <option value="recorded">Recorded Voice (MP3)</option>
+                            </select>
+                            <button type="button" onClick={() => void handleTestRecordedVoice()}
+                                disabled={testingVoice || !isRecordedVoiceSupported()}>
+                                {testingVoice ? "Testing..." : "Test Recorded Voice"}
+                            </button>
+                        </div>
+                        <p className="bingo-voice-hint">The test plays B-1.mp3; it does not call a game number. Only B-1 through B-7 are included in the initial trial.</p>
+                        {voiceSource === "browser" && !isVoiceSupported() &&
+                            <p className="bingo-voice-warning">This browser does not support synthesized speech. Select Recorded Voice instead.</p>}
+                        {voiceTestMessage && <p className="bingo-voice-feedback" role="status">{voiceTestMessage}</p>}
+                    </section>
                     <section className="bingo-backup-card" aria-labelledby="bingo-backup-heading">
                         <h2 id="bingo-backup-heading">Protect Your Saved Cards</h2>
                         <p>Download a backup of every saved Bingo card before clearing browser site data or changing computers.</p>

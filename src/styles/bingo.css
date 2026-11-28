@@ -1265,3 +1265,54 @@
     .bingo-backup-actions button { font-size: 16px; }
 }
 @media print { .bingo-backup-card { display: none !important; } }
+
+/* Phase 8: voice-source selection is an administrative Options setting. */
+.bingo-voice-settings {
+    margin: 0 auto 20px;
+    padding: 20px 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #173d75;
+    text-align: center;
+    font-size: 18px;
+}
+.bingo-voice-settings h2 { margin: 0 0 10px; font-size: 25px; }
+.bingo-voice-settings p { line-height: 1.5; }
+.bingo-voice-settings-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+.bingo-voice-settings-controls label { font-weight: 700; }
+.bingo-voice-settings-controls select {
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 7px;
+    font: inherit;
+}
+.bingo-voice-settings-controls button {
+    min-height: 48px;
+    padding: 12px 20px;
+    background: #173d75;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.bingo-voice-settings-controls button:hover:not(:disabled) { background: #285394; }
+.bingo-voice-settings-controls button:disabled { background: #94a3b8; cursor: not-allowed; }
+.bingo-voice-hint { font-size: 16px; color: #475569; }
+.bingo-voice-warning { color: #9a3412; font-weight: 700; }
+.bingo-voice-feedback { color: #173d75; font-weight: 700; }
+@media (max-width: 600px) {
+    .bingo-voice-settings { padding: 16px 12px; font-size: 16px; }
+    .bingo-voice-settings h2 { font-size: 22px; }
+    .bingo-voice-settings-controls button { font-size: 16px; }
+}
+@media print { .bingo-voice-settings { display: none !important; } }

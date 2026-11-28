@@ -81,11 +81,16 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                     number, or <strong>Start Auto</strong> to call numbers at the selected interval.
                     Use <strong>Pause Auto</strong> and <strong>Resume Auto</strong> as needed.
                     You can turn spoken number announcements and the winner bell on or off.
+                    Under <strong>Options → Voice Announcements</strong>, select
+                    <strong> Browser Speech</strong> or <strong>Recorded Voice (MP3)</strong>.
                 </p>
                 <p>
                     Green squares mark called numbers; gold highlights the latest call.
                     Opening Options or this guide pauses automatic calling so the host
-                    does not miss a number.
+                    does not miss a number. Use <strong>Test Recorded Voice</strong> in Options
+                    to hear the B-1 recording without advancing the Bingo game.
+                    During the initial seven-recording trial, unrecorded numbers use browser
+                    speech when available; some TV browsers will remain silent for those calls.
                 </p>
             </section>
 
