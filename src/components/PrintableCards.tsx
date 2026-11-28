@@ -11,6 +11,7 @@ interface PrintableCardsProps {
     onBack: () => void;
     view: View;
     onViewChange: (nextView: View) => void;
+    onRegister: () => void;
 }
 
 const LETTERS: BingoLetter[] = ["B", "I", "N", "G", "O"];
@@ -45,7 +46,7 @@ function BingoCardView({ card }: { card: BingoCard }) {
     );
 }
 
-export default function PrintableCards({ onBack, view, onViewChange }: PrintableCardsProps) {
+export default function PrintableCards({ onBack, view, onViewChange, onRegister }: PrintableCardsProps) {
     const [cardCount, setCardCount] = useState(10);
     const [cards, setCards] = useState<BingoCard[]>([]);
     const [savedCards, setSavedCards] = useState<SavedBingoCard[]>([]);
@@ -220,6 +221,9 @@ export default function PrintableCards({ onBack, view, onViewChange }: Printable
                                 Print Cards
                             </button>
                             <button type="button" onClick={showSavedCards}>Back to Saved Cards</button>
+                            <button type="button" className="bingo-register-preview-button" onClick={onRegister} disabled={isSaving || cards.length === 0}>
+                                Register Active Cards
+                            </button>
                         </div>
                     </>
                 )}

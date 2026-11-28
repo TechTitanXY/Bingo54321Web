@@ -27,6 +27,7 @@ const ACTIVE_CARDS_STORAGE_KEY = "54321-bingo-active-card-ids";
 const WINNER_BELL_KEY = "54321-bingo-winner-bell-enabled";
 const WINNER_LIMIT_ENABLED_KEY = "54321-bingo-winner-limit-enabled";
 const WINNER_LIMIT_COUNT_KEY = "54321-bingo-winner-limit-count";
+const KEEP_AWAKE_KEY = "54321-bingo-keep-screen-awake";
 const MAX_CARD_COUNT = 25974;
 
 function loadActiveCardIds(): string[] {
@@ -79,6 +80,19 @@ function loadVoiceSource(): BingoVoiceSource {
         // Preferences remain usable when local storage is blocked.
     }
     return isVoiceSupported() ? "browser" : "recorded";
+}
+
+function loadKeepAwakePreference(): boolean {
+    try {
+        return localStorage.getItem(KEEP_AWAKE_KEY) === "true";
+    } catch {
+        return false;
+    }
+}
+
+function isWakeLockSupported(): boolean {
+    return typeof navigator !== "undefined" && "wakeLock" in navigator &&
+        typeof navigator.wakeLock?.request === "function";
 }
 
 function loadVoicePreference(): boolean {
@@ -211,6 +225,73 @@ function App() {
     const [winnerBellEnabled, setWinnerBellEnabled] = useState(loadWinnerBellPreference);
     const [winnerLimitEnabled, setWinnerLimitEnabled] = useState(loadWinnerLimitEnabled);
     const [winnerLimitCount, setWinnerLimitCount] = useState(loadWinnerLimitCount);
+    const [keepScreenAwake, setKeepScreenAwake] = useState(loadKeepAwakePreference);
+    const [wakeLockMessage, setWakeLockMessage] = useState("");
+    const wakeLockRef = useRef<WakeLockSentinel | null>(null);
+    const wakeLockSupported = isWakeLockSupported();
+
+    // A screen wake lock prevents normal idle dimming while the tab is visible.
+    // Chrome/Android may still release it for power saving or when switching apps.
+    useEffect(() => {
+        try {
+            localStorage.setItem(KEEP_AWAKE_KEY, String(keepScreenAwake));
+        } catch {
+            // Preference remains active for the current session.
+        }
+
+        let canceled = false;
+        let requesting = false;
+
+        async function acquire() {
+            if (canceled || !keepScreenAwake || !isWakeLockSupported() ||
+                document.visibilityState !== "visible" || wakeLockRef.current || requesting) return;
+            requesting = true;
+            try {
+                const lock = await navigator.wakeLock.request("screen");
+                if (canceled || !keepScreenAwake || document.visibilityState !== "visible") {
+                    await lock.release();
+                    return;
+                }
+                wakeLockRef.current = lock;
+                setWakeLockMessage("Screen awake while Bingo is open.");
+                lock.addEventListener("release", () => {
+                    if (wakeLockRef.current === lock) {
+                        wakeLockRef.current = null;
+                        if (!canceled && document.visibilityState === "visible") {
+                            setWakeLockMessage("Screen wake lock released by the device. It may be restored when you return to Bingo.");
+                        }
+                    }
+                }, { once: true });
+            } catch {
+                if (!canceled) setWakeLockMessage("This device could not keep the screen awake. Check battery saver and screen settings.");
+            } finally {
+                requesting = false;
+            }
+        }
+
+        function onVisibilityChange() {
+            if (document.visibilityState === "visible") void acquire();
+        }
+
+        if (keepScreenAwake) {
+            if (!isWakeLockSupported()) {
+                // Promise microtask prevents a synchronous effect-driven state update.
+                void Promise.resolve().then(() => {
+                    if (!canceled) setWakeLockMessage("Screen Wake Lock is not supported by this browser.");
+                });
+            } else {
+                void acquire();
+            }
+        }
+        document.addEventListener("visibilitychange", onVisibilityChange);
+        return () => {
+            canceled = true;
+            document.removeEventListener("visibilitychange", onVisibilityChange);
+            const lock = wakeLockRef.current;
+            wakeLockRef.current = null;
+            if (lock) void lock.release();
+        };
+    }, [keepScreenAwake]);
 
     useEffect(() => {
         try {
@@ -694,6 +775,9 @@ function App() {
                     onBack={() => navigateBackTo("options")}
                     view={page === "cards-saved" ? "saved" : page === "cards-preview" ? "preview" : "generate"}
                     onViewChange={nextView => navigate(`cards-${nextView}`)}
+                    onRegister={() => {
+                        if (calledNumbers.length === 0 && !autoRunning) navigate("register");
+                    }}
                 />
             </div>
             {page === "register" ? (
@@ -702,8 +786,15 @@ function App() {
                     onSave={ids => {
                         setActiveCardIds(ids);
                         void reloadCardLibrary();
+                        navigateBackTo("game");
                     }}
-                    onBack={() => navigateBackTo("options")}
+                    onBack={() => {
+                        const trail = currentBingoHistory()?.trail ?? [];
+                        const previous = trail.length >= 2 ? trail[trail.length - 2] : "options";
+                        navigateBackTo(previous === "register" ? "options" : previous);
+                    }}
+                    backLabel={currentBingoHistory()?.trail.at(-2) === "cards-preview"
+                        ? "Back to Card Preview" : "Back to Options"}
                 />
             ) : isCardPage ? null : page === "about-game" || page === "about-options" ? (
                 <AboutBingo onBack={handleCloseAbout} backLabel={page === "about-options" ? "Back to Options" : "Return to Game"} />
@@ -757,6 +848,20 @@ function App() {
                         {voiceSource === "browser" && !isVoiceSupported() &&
                             <p className="bingo-voice-warning">This browser does not support synthesized speech. Select Recorded Voice instead.</p>}
                         {voiceTestMessage && <p className="bingo-voice-feedback" role="status">{voiceTestMessage}</p>}
+                    </section>
+                    <section className="bingo-wake-settings" aria-labelledby="bingo-wake-heading">
+                        <h2 id="bingo-wake-heading">Phone &amp; Tablet Display</h2>
+                        <label className="bingo-wake-toggle">
+                            <input type="checkbox" checked={keepScreenAwake}
+                                onChange={event => {
+                                    setWakeLockMessage("");
+                                    setKeepScreenAwake(event.target.checked);
+                                }} />
+                            Keep Screen Awake During Bingo
+                        </label>
+                        <p>Helps keep the caller visible and announcements running on supported devices. Switch away or turn this off to allow normal screen timeout.</p>
+                        {!wakeLockSupported && <p className="bingo-voice-warning">This browser does not offer screen wake lock.</p>}
+                        {wakeLockMessage && <p className="bingo-wake-status" role="status">{wakeLockMessage}</p>}
                     </section>
                     <section className="bingo-backup-card" aria-labelledby="bingo-backup-heading">
                         <h2 id="bingo-backup-heading">Protect Your Saved Cards</h2>

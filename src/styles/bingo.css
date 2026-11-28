@@ -1316,3 +1316,29 @@
     .bingo-voice-settings-controls button { font-size: 16px; }
 }
 @media print { .bingo-voice-settings { display: none !important; } }
+
+/* Phase 9: shortcut on the screen-only card preview toolbar. */
+.bingo-print-actions .bingo-register-preview-button { background-color: #15803d; }
+.bingo-print-actions .bingo-register-preview-button:hover:not(:disabled) { background-color: #166534; }
+
+/* Phase 9: mobile display wake lock settings. */
+.bingo-wake-settings {
+    margin: 0 auto 20px;
+    padding: 20px 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #173d75;
+    font-size: 18px;
+    text-align: center;
+}
+.bingo-wake-settings h2 { margin: 0 0 12px; font-size: 25px; }
+.bingo-wake-settings p { margin: 12px 0 0; line-height: 1.5; }
+.bingo-wake-toggle { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; cursor: pointer; }
+.bingo-wake-toggle input { width: 22px; height: 22px; accent-color: #173d75; }
+.bingo-wake-status { color: #166534; font-weight: 700; }
+@media screen and (max-width: 600px) {
+    .bingo-wake-settings { padding: 16px 12px; font-size: 16px; }
+    .bingo-wake-settings h2 { font-size: 22px; }
+}
+@media print { .bingo-wake-settings { display: none !important; } }

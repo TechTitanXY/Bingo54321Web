@@ -6,6 +6,7 @@ interface ActiveCardsProps {
     activeIds: string[];
     onSave: (ids: string[]) => void;
     onBack: () => void;
+    backLabel?: string;
 }
 
 // Card IDs are sequential from A001 to Z999, with no zero-number IDs.
@@ -14,7 +15,7 @@ function cardSequence(id: string): number | null {
     return (id.charCodeAt(0) - 65) * 999 + Number(id.slice(1));
 }
 
-export default function ActiveCards({ activeIds, onSave, onBack }: ActiveCardsProps) {
+export default function ActiveCards({ activeIds, onSave, onBack, backLabel = "Back to Options" }: ActiveCardsProps) {
     const [library, setLibrary] = useState<SavedBingoCard[]>([]);
     const [selectedIds, setSelectedIds] = useState<string[]>(activeIds);
     const [search, setSearch] = useState("");
@@ -78,7 +79,6 @@ export default function ActiveCards({ activeIds, onSave, onBack }: ActiveCardsPr
     function save() {
         const sortedIds = library.filter(card => selectedSet.has(card.id)).map(card => card.id);
         onSave(sortedIds);
-        onBack();
     }
 
     function clear() {
@@ -134,7 +134,7 @@ export default function ActiveCards({ activeIds, onSave, onBack }: ActiveCardsPr
                     Save Registration ({selectedSet.size})
                 </button>
                 <button type="button" onClick={clear} disabled={selectedSet.size === 0}>Clear Registration</button>
-                <button type="button" onClick={goBack}>Back to Game</button>
+                <button type="button" onClick={goBack}>{backLabel}</button>
             </div>
         </section>
     );

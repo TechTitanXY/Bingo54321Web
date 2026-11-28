@@ -26,6 +26,7 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                 <a href="#bingo-guide-winners">5. Announce winners</a>
                 <a href="#bingo-guide-next">6. Play another game</a>
                 <a href="#bingo-guide-backup">7. Back up and restore cards</a>
+                <a href="#bingo-guide-phone">8. Keep your phone awake</a>
             </nav>
 
             <section id="bingo-guide-cards">
@@ -37,8 +38,9 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                     new ones does not replace your existing cards.
                 </p>
                 <p>
-                    Print the preview, or open <strong>Saved Cards</strong> to find and reprint
-                    specific cards later. Two cards fit on a US letter-size sheet. Printed cards
+                    Print the preview, or choose <strong>Register Active Cards</strong> right there
+                    to select today's participants without going back through Options. You can also
+                    open <strong>Saved Cards</strong> to find and reprint specific cards later. Two cards fit on a US letter-size sheet. Printed cards
                     can be reused in future games. The center square is always FREE.
                 </p>
             </section>
@@ -46,9 +48,11 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
             <section id="bingo-guide-register">
                 <h2>2. Register the cards that are playing</h2>
                 <p>
-                    Select <strong>Options → Register Active Cards</strong>. Check the cards
+                    Select <strong>Options → Register Active Cards</strong>, or use the shortcut
+                    on the Card Preview screen. Check the cards
                     participating in this game, search by Card ID, or select a range of IDs.
-                    Choose <strong>Save Registration</strong> to confirm your selection.
+                    Choose <strong>Save Registration</strong> to confirm your selection and return to
+                    the game board.
                     <strong> Printing a card does not register it.</strong> Only registered
                     cards are eligible for automatic winner detection.
                 </p>
@@ -142,6 +146,22 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                     additional cards. A backup cannot recover cards created after that file was
                     downloaded. Without a backup, deleted browser storage usually cannot be recovered.
                     The file does not upload to Hostinger; you keep and control it yourself.
+                </p>
+            </section>
+
+            <section id="bingo-guide-phone">
+                <h2>8. Keep your phone or tablet awake</h2>
+                <p>
+                    On supported mobile browsers, open <strong>Options → Phone &amp; Tablet Display</strong>
+                    and select <strong>Keep Screen Awake During Bingo</strong>. This requests permission
+                    to prevent the display from timing out while the Bingo tab remains visible, helping
+                    automatic calling and speech continue during the game.
+                </p>
+                <p>
+                    The browser or operating system can still release the wake lock, especially if the
+                    device is locked, another app is opened, or power saving is enabled. It cannot
+                    keep Bingo running reliably in the background. Turn the option off when finished
+                    to conserve battery.
                 </p>
             </section>
 
