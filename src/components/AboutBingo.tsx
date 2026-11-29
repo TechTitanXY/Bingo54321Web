@@ -1,9 +1,30 @@
+import type { MouseEvent } from "react";
+
 interface AboutBingoProps {
     onBack: () => void;
     backLabel: string;
 }
 
 export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
+
+    // Scroll to a Quick Guide section without changing the URL hash.
+    // App.tsx uses hashes for page routing, so ordinary anchor
+    // navigation would interfere with the application's router.
+    function scrollToGuide(event: MouseEvent<HTMLAnchorElement>) {
+        event.preventDefault();
+
+        const targetId = event.currentTarget
+            .getAttribute("href")
+            ?.slice(1);
+
+        if (targetId) {
+            document.getElementById(targetId)?.scrollIntoView({
+                behavior: "auto",
+                block: "start"
+            });
+        }
+    }
+
     return (
         <article className="bingo-about-view" aria-labelledby="bingo-about-heading">
             <header>
@@ -19,14 +40,30 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
 
             <nav className="bingo-about-contents" aria-label="How-to sections">
                 <strong>Quick guide</strong>
-                <a href="#bingo-guide-cards">1. Generate and print</a>
-                <a href="#bingo-guide-register">2. Register cards</a>
-                <a href="#bingo-guide-limits">3. Set winner limit</a>
-                <a href="#bingo-guide-calling">4. Call numbers</a>
-                <a href="#bingo-guide-winners">5. Announce winners</a>
-                <a href="#bingo-guide-next">6. Play another game</a>
-                <a href="#bingo-guide-backup">7. Back up and restore cards</a>
-                <a href="#bingo-guide-phone">8. Keep your phone awake</a>
+                <a href="#bingo-guide-cards" onClick={scrollToGuide}>
+                    1. Generate and print
+                </a>
+                <a href="#bingo-guide-register" onClick={scrollToGuide}>
+                    2. Register cards
+                </a>
+                <a href="#bingo-guide-limits" onClick={scrollToGuide}>
+                    3. Set winner limit
+                </a>
+                <a href="#bingo-guide-calling" onClick={scrollToGuide}>
+                    4. Call numbers
+                </a>
+                <a href="#bingo-guide-winners" onClick={scrollToGuide}>
+                    5. Announce winners
+                </a>
+                <a href="#bingo-guide-next" onClick={scrollToGuide}>
+                    6. Play another game
+                </a>
+                <a href="#bingo-guide-backup" onClick={scrollToGuide}>
+                    7. Back up and restore cards
+                </a>
+                <a href="#bingo-guide-phone" onClick={scrollToGuide}>
+                    8. Keep your phone awake
+                </a>
             </nav>
 
             <section id="bingo-guide-cards">
@@ -93,8 +130,9 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                     Opening Options or this guide pauses automatic calling so the host
                     does not miss a number. Use <strong>Test Recorded Voice</strong> in Options
                     to hear the B-1 recording without advancing the Bingo game.
-                    During the initial seven-recording trial, unrecorded numbers use browser
-                    speech when available; some TV browsers will remain silent for those calls.
+                    Recorded Voice includes individual MP3 announcements for all 75 Bingo
+                    numbers, making it especially useful on TV browsers that do not support
+                    built-in speech synthesis.
                 </p>
             </section>
 
