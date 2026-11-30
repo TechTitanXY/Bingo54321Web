@@ -77,8 +77,12 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                 <p>
                     Print the preview, or choose <strong>Register Active Cards</strong> right there
                     to select today's participants without going back through Options. You can also
-                    open <strong>Saved Cards</strong> to find and reprint specific cards later. Two cards fit on a US letter-size sheet. Printed cards
-                    can be reused in future games. The center square is always FREE.
+                    open <strong>Saved Cards</strong> to find and reprint specific cards later.
+                    Use <strong>Preview/Print</strong> for an individual saved card, or select several
+                    cards and choose <strong>Preview Selected (#)</strong> to review them together.
+                    On the preview screen, choose <strong>Print Cards</strong> to open the browser's
+                    print dialog. Two cards fit on a US letter-size sheet. Printed cards can be
+                    reused in future games. The center square is always FREE.
                 </p>
             </section>
 
@@ -121,9 +125,11 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                     Choose <strong>Call Next Number</strong> for one random, previously uncalled
                     number, or <strong>Start Auto</strong> to call numbers at the selected interval.
                     Use <strong>Pause Auto</strong> and <strong>Resume Auto</strong> as needed.
-                    You can turn spoken number announcements and the winner bell on or off.
+                    Use <strong>Voice: On/Off</strong> to enable or disable spoken announcements
+                    and <strong>Bell: On/Off</strong> to control the winner bell independently.
                     Under <strong>Options → Voice Announcements</strong>, select
-                    <strong> Browser Speech</strong> or <strong>Recorded Voice (MP3)</strong>.
+                    <strong> Browser Speech</strong> or <strong>Recorded Voice (MP3)</strong>
+                    for the called Bingo numbers.
                 </p>
                 <p>
                     Green squares mark called numbers; gold highlights the latest call.
@@ -132,7 +138,9 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                     to hear the B-1 recording without advancing the Bingo game.
                     Recorded Voice includes individual MP3 announcements for all 75 Bingo
                     numbers, making it especially useful on TV browsers that do not support
-                    built-in speech synthesis.
+                    built-in speech synthesis. The Voice Source selection affects number calling;
+                    winner announcements always use prerecorded audio. Turning Voice off disables
+                    both number announcements and spoken winner announcements.
                 </p>
             </section>
 
@@ -141,14 +149,23 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                 <p>
                     The application checks every active card for five marked squares in a
                     horizontal row, vertical column, or diagonal. The FREE center square
-                    counts automatically. New winning Card IDs appear in the Winners panel,
-                    and automatic calling pauses. A newly winning card flashes when motion
-                    effects are enabled; the winner bell sounds when enabled.
+                    counts automatically. Winner detection stops automatic calling immediately.
+                    With Voice on, the winning Bingo number is announced first; then the
+                    <strong> BINGO!</strong> banner appears, the winning Card IDs become visible in
+                    the Winners panel, and the new winners flash in gold when motion effects
+                    are enabled. The five-ding bell plays next if enabled, followed by your
+                    one of two prerecorded winner announcements:
+                    <strong> We have a winner!</strong> for one new winning card, or
+                    <strong> We have multiple winners!</strong> for two or more cards winning on
+                    the same call.
                 </p>
                 <p>
-                    A card is announced only once, even if it later completes more winning
-                    lines. Several cards can win on one call, and they will all be listed.
-                    The host should check the winning physical card against its displayed Card ID.
+                    With Voice off, winners are revealed immediately without spoken announcements.
+                    With Bell off, the spoken winner announcement follows the visual celebration
+                    without waiting for the bell. A card is counted as a winner only once, even
+                    if it later completes more winning lines. Several cards can win on one call,
+                    and they will all be listed. The host should check the winning physical card
+                    against its displayed Card ID.
                 </p>
             </section>
 
@@ -206,10 +223,13 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
             <section>
                 <h2>Using a TV or projector</h2>
                 <p>
-                    Display the caller on a computer connected to a television or projector.
-                    Press <strong>F11</strong> in most desktop browsers to enter or leave full-screen
-                    mode. The Bingo board adjusts to the available height on larger displays;
-                    smaller screens may require scrolling.
+                    Display the caller on a computer connected to a television or projector,
+                    or open the website directly in a compatible TV browser. Some TV browsers
+                    cannot use Browser Speech; choose <strong>Recorded Voice (MP3)</strong> in
+                    Options to hear the prerecorded Bingo numbers instead. Winner announcements
+                    also use prerecorded audio. Press <strong>F11</strong> in most desktop browsers
+                    to enter or leave full-screen mode. The Bingo board adjusts to the available
+                    height on larger displays; smaller screens may require scrolling.
                 </p>
             </section>
 
@@ -234,7 +254,8 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
             <section>
                 <h2>Frequently asked questions</h2>
                 <h3>Can I reprint a card?</h3>
-                <p>Yes. Use Saved Cards to find its Card ID and print the original card again.</p>
+                <p>Yes. Use Saved Cards to find its Card ID, choose <strong>Preview/Print</strong>,
+                    and then <strong>Print Cards</strong> from the preview screen.</p>
                 <h3>Can a printed card win without being registered?</h3>
                 <p>Not through automatic detection. Register each participating Card ID before calling begins.</p>
                 <h3>Why did the winner stop flashing?</h3>
