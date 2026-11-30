@@ -6,9 +6,10 @@ import type { SavedBingoCard } from "./services/bingoCardStorage";
 import { createBingoCardBackup, getSavedBingoCards, restoreBingoCardBackup } from "./services/bingoCardStorage";
 import { findBingoWinners } from "./services/bingoWinnerService";
 import BingoWinners from "./components/BingoWinners";
-import { playWinnerChime, stopWinnerChime, unlockWinnerChime } from "./services/bingoWinnerChime";
+import { cancelWinnerChimeCallback, playWinnerChime, stopWinnerChime, unlockWinnerChime } from "./services/bingoWinnerChime";
 import {
     announceBingoCall,
+    announceBingoWinners,
     isRecordedVoiceSupported,
     isVoiceSupported,
     testRecordedBingoVoice,
@@ -222,6 +223,7 @@ function App() {
     const restoreFileRef = useRef<HTMLInputElement>(null);
     const [winnerNotice, setWinnerNotice] = useState("");
     const [celebratingIds, setCelebratingIds] = useState<string[]>([]);
+    const [pendingWinnerIds, setPendingWinnerIds] = useState<string[]>([]);
     const [winnerBellEnabled, setWinnerBellEnabled] = useState(loadWinnerBellPreference);
     const [winnerLimitEnabled, setWinnerLimitEnabled] = useState(loadWinnerLimitEnabled);
     const [winnerLimitCount, setWinnerLimitCount] = useState(loadWinnerLimitCount);
@@ -438,7 +440,13 @@ function App() {
     const isGameComplete = calledNumbers.length === 75 ||
         allRegisteredCardsWon || winnerLimitReached;
     const effectiveWinnerLimit = Math.min(winnerLimitCount, activeCardIds.length);
-    const remainingWinners = Math.max(0, effectiveWinnerLimit - winners.length);
+    // Winner detection remains immediate, but newly winning cards stay hidden
+    // until the winning number has finished its voice announcement.
+    const visibleWinners = useMemo(() => {
+        const pending = new Set(pendingWinnerIds);
+        return winners.filter(winner => !pending.has(winner.cardId));
+    }, [winners, pendingWinnerIds]);
+    const remainingWinners = Math.max(0, effectiveWinnerLimit - visibleWinners.length);
 
     useEffect(() => {
         if (completionPhase === "idle") {
@@ -459,24 +467,36 @@ function App() {
     }, [completionPhase]);
 
 
-    // Check for newly completed lines synchronously with every manual/auto call.
-    // The automatic timer is canceled immediately when any new card wins.
+    // Reveal the winners only after the announcement is over. The callback is
+    // also used when voice is turned off or playback is explicitly interrupted.
+    const revealWinners = useCallback((ids: string[], ringBell: boolean, announceWinner: boolean) => {
+        setPendingWinnerIds([]);
+        setCelebratingIds(ids);
+        setWinnerNotice(`BINGO! ${ids.join(", ")}`);
+        const speakWinner = announceWinner ? () => announceBingoWinners(ids.length) : undefined;
+        if (ringBell) playWinnerChime(speakWinner);
+        else speakWinner?.();
+    }, []);
+
+    // Detect winners synchronously on every call and stop Auto immediately.
+    // Only the presentation waits for voice completion (or its watchdog).
     const applyCall = useCallback((nextCall: BingoCall): boolean => {
         const existingWinners = new Set(
             findBingoWinners(registeredCards, calledNumbers).map(winner => winner.cardId)
         );
         const newlyWinning = findBingoWinners(registeredCards, [...calledNumbers, nextCall])
             .filter(winner => !existingWinners.has(winner.cardId));
+        const newWinnerIds = newlyWinning.map(winner => winner.cardId);
 
         setCalledNumbers(previous => [...previous, nextCall]);
-        // The winning number finishes speaking before the bell plays.
-        // With Voice Off, keep the original immediate-bell behavior.
+        setPendingWinnerIds(voiceEnabled ? newWinnerIds : []);
+
         if (voiceEnabled) {
             announceBingoCall(
                 nextCall,
                 voiceSource,
-                newlyWinning.length > 0 && winnerBellEnabled
-                    ? () => playWinnerChime()
+                newWinnerIds.length > 0
+                    ? () => revealWinners(newWinnerIds, winnerBellEnabled, true)
                     : undefined
             );
         }
@@ -485,15 +505,13 @@ function App() {
             setCompletionPhase("final-number");
             setAutoRunning(false);
         }
-        if (newlyWinning.length > 0) {
-            setCelebratingIds(newlyWinning.map(winner => winner.cardId));
-            if (winnerBellEnabled && !voiceEnabled) playWinnerChime();
-            setWinnerNotice(`BINGO! ${newlyWinning.map(winner => winner.cardId).join(", ")}`);
+        if (newWinnerIds.length > 0) {
+            if (!voiceEnabled) revealWinners(newWinnerIds, winnerBellEnabled, false);
             setAutoRunning(false);
             return true;
         }
         return false;
-    }, [registeredCards, calledNumbers, voiceEnabled, voiceSource, winnerBellEnabled]);
+    }, [registeredCards, calledNumbers, voiceEnabled, voiceSource, winnerBellEnabled, revealWinners]);
 
     // Schedule one automatic call at a time.
     // A change to the game or interval resets the timer.
@@ -586,11 +604,15 @@ function App() {
         setCalledNumbers([]);
         setWinnerNotice("");
         setCelebratingIds([]);
+        setPendingWinnerIds([]);
     }
 
     function handleToggleVoice() {
         if (voiceEnabled) {
             stopBingoAnnouncement();
+            cancelWinnerChimeCallback(); // Keep the bell, but suppress its queued spoken winner.
+            // Stopping speech must not leave a detected winner hidden.
+            if (pendingWinnerIds.length > 0) revealWinners(pendingWinnerIds, winnerBellEnabled, false);
         }
 
         setVoiceEnabled(!voiceEnabled);
@@ -624,6 +646,8 @@ function App() {
         if (pageToOpen !== "game") {
             setAutoRunning(false);
             stopBingoAnnouncement();
+            stopWinnerChime();
+            if (pendingWinnerIds.length > 0) revealWinners(pendingWinnerIds, false, false);
         }
     }
 
@@ -658,8 +682,10 @@ function App() {
                 ? "options" : requestedPage;
             if (nextPage !== requestedPage) {
                 window.history.replaceState(
-                    { bingo54321: true, page: nextPage,
-                        trail: [...(entry?.trail.slice(0, -1) ?? []), nextPage] } satisfies BingoHistoryEntry,
+                    {
+                        bingo54321: true, page: nextPage,
+                        trail: [...(entry?.trail.slice(0, -1) ?? []), nextPage]
+                    } satisfies BingoHistoryEntry,
                     "", pageUrl(nextPage)
                 );
             }
@@ -667,16 +693,20 @@ function App() {
             // Never resume an automatic timer when returning via browser history.
             setAutoRunning(false);
             stopBingoAnnouncement();
+            stopWinnerChime();
+            if (pendingWinnerIds.length > 0) revealWinners(pendingWinnerIds, false, false);
         }
         window.addEventListener("popstate", onPopState);
         return () => window.removeEventListener("popstate", onPopState);
-    }, [calledNumbers.length]);
+    }, [calledNumbers.length, pendingWinnerIds, revealWinners]);
 
     function handleOpenOptions() {
         // Avoid calling numbers while the host is reviewing the settings.
         if (autoRunning) {
             setAutoRunning(false);
             stopBingoAnnouncement();
+            stopWinnerChime();
+            if (pendingWinnerIds.length > 0) revealWinners(pendingWinnerIds, false, false);
         }
         navigate("options");
     }
@@ -686,6 +716,8 @@ function App() {
         if (autoRunning) {
             setAutoRunning(false);
             stopBingoAnnouncement();
+            stopWinnerChime();
+            if (pendingWinnerIds.length > 0) revealWinners(pendingWinnerIds, false, false);
         }
         navigate(returnToOptions ? "about-options" : "about-game");
     }
@@ -844,7 +876,7 @@ function App() {
                                 {testingVoice ? "Testing..." : "Test Recorded Voice"}
                             </button>
                         </div>
-                        <p className="bingo-voice-hint">The test plays B-1.mp3; it does not call a game number. Only B-1 through B-7 are included in the initial trial.</p>
+                        <p className="bingo-voice-hint">The test plays B-1.mp3 without calling a game number. Recorded Voice includes announcements for all 75 Bingo numbers.</p>
                         {voiceSource === "browser" && !isVoiceSupported() &&
                             <p className="bingo-voice-warning">This browser does not support synthesized speech. Select Recorded Voice instead.</p>}
                         {voiceTestMessage && <p className="bingo-voice-feedback" role="status">{voiceTestMessage}</p>}
@@ -993,7 +1025,7 @@ function App() {
                     {winnerNotice && calledNumbers.length > 0 && (
                         <p className="bingo-winner-notice" role="status">{winnerNotice}</p>
                     )}
-                    {allRegisteredCardsWon ? (
+                    {pendingWinnerIds.length > 0 ? null : allRegisteredCardsWon ? (
                         <p className="bingo-game-complete-notice" role="status">
                             All registered cards have won! Game complete.
                         </p>
@@ -1012,78 +1044,78 @@ function App() {
                             <BingoBoard calledNumbers={calledNumbers} />
                         </div>
                         <div className="bingo-host-panel">
-                        <section className="bingo-controls">
-                            <button
-                                type="button"
-                                onClick={handleNextNumber}
-                                disabled={isGameComplete || autoRunning || cardsUnavailable}
-                            >
-                                Call Next Number
-                            </button>
-    
-                            <button
-                                type="button"
-                                className="new-game-button"
-                                onClick={handleNewGame}
-                            >
-                                New Game
-                            </button>
-    
-                            <button
-                                type="button"
-                                className="bingo-bell-button"
-                                onClick={() => {
-                                    unlockWinnerChime();
-                                    if (winnerBellEnabled) stopWinnerChime();
-                                    setWinnerBellEnabled(enabled => !enabled);
-                                }}
-                                aria-pressed={winnerBellEnabled}
-                            >
-                                Bell: {winnerBellEnabled ? "On" : "Off"}
-                            </button>
-    
-                            <button
-                                type="button"
-                                className="voice-button"
-                                onClick={handleToggleVoice}
-                                disabled={!voiceSupported}
-                                aria-pressed={voiceEnabled}
-                            >
-                                {voiceSupported
-                                    ? `Voice: ${voiceEnabled ? "On" : "Off"}`
-                                    : "Voice Unavailable"}
-                            </button>
-    
-                            <label className="bingo-interval-label">
-                                Every
-                                <select
-                                    value={intervalSeconds}
-                                    onChange={event =>
-                                        setIntervalSeconds(
-                                            Number(event.target.value)
-                                        )
-                                    }
-                                    aria-label="Automatic calling interval"
+                            <section className="bingo-controls">
+                                <button
+                                    type="button"
+                                    onClick={handleNextNumber}
+                                    disabled={isGameComplete || autoRunning || cardsUnavailable}
                                 >
-                                    <option value={5}>5 sec</option>
-                                    <option value={10}>10 sec</option>
-                                    <option value={15}>15 sec</option>
-                                    <option value={20}>20 sec</option>
-                                </select>
-                            </label>
-    
-                            <button
-                                type="button"
-                                className="auto-button"
-                                onClick={handleAutomaticToggle}
-                                disabled={isGameComplete || cardsUnavailable}
-                                aria-pressed={autoRunning}
-                            >
-                                {automaticButtonText}
-                            </button>
-                        </section>
+                                    Call Next Number
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="new-game-button"
+                                    onClick={handleNewGame}
+                                >
+                                    New Game
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="bingo-bell-button"
+                                    onClick={() => {
+                                        unlockWinnerChime();
+                                        if (winnerBellEnabled) stopWinnerChime();
+                                        setWinnerBellEnabled(enabled => !enabled);
+                                    }}
+                                    aria-pressed={winnerBellEnabled}
+                                >
+                                    Bell: {winnerBellEnabled ? "On" : "Off"}
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="voice-button"
+                                    onClick={handleToggleVoice}
+                                    disabled={!voiceSupported}
+                                    aria-pressed={voiceEnabled}
+                                >
+                                    {voiceSupported
+                                        ? `Voice: ${voiceEnabled ? "On" : "Off"}`
+                                        : "Voice Unavailable"}
+                                </button>
+
+                                <label className="bingo-interval-label">
+                                    Every
+                                    <select
+                                        value={intervalSeconds}
+                                        onChange={event =>
+                                            setIntervalSeconds(
+                                                Number(event.target.value)
+                                            )
+                                        }
+                                        aria-label="Automatic calling interval"
+                                    >
+                                        <option value={5}>5 sec</option>
+                                        <option value={10}>10 sec</option>
+                                        <option value={15}>15 sec</option>
+                                        <option value={20}>20 sec</option>
+                                    </select>
+                                </label>
+
+                                <button
+                                    type="button"
+                                    className="auto-button"
+                                    onClick={handleAutomaticToggle}
+                                    disabled={isGameComplete || cardsUnavailable}
+                                    aria-pressed={autoRunning}
+                                >
+                                    {automaticButtonText}
+                                </button>
+                            </section>
                             <BingoWinners
-                                winners={winners}
+                                winners={visibleWinners}
                                 celebratingIds={celebratingIds}
                                 registeredCount={activeCardIds.length}
                             />

@@ -139,3 +139,27 @@ export function testRecordedBingoVoice(): Promise<void> {
         void recording.play().catch(() => finish(new Error("The browser blocked audio playback. Try selecting Test Recorded Voice again.")));
     });
 }
+
+/** Play the host's prerecorded winner call, even on TVs without speech synthesis.
+ * One new winner uses the singular file; simultaneous winners use the plural.
+ * stopBingoAnnouncement() cancels this clip on a new call or New Game.
+ */
+export function announceBingoWinners(newWinnerCount: number): void {
+    if (newWinnerCount < 1 || !isRecordedVoiceSupported()) return;
+    stopBingoAnnouncement();
+    const version = playbackVersion;
+    const filename = newWinnerCount === 1
+        ? "We_Have_a_Winner.mp3"
+        : "We_Have_Multiple_Winners.mp3";
+    const recording = new Audio(`${import.meta.env.BASE_URL}audio/${filename}`);
+    activeRecording = recording;
+    recording.onended = () => {
+        if (version === playbackVersion) activeRecording = null;
+    };
+    recording.onerror = () => {
+        if (version === playbackVersion) activeRecording = null;
+    };
+    void recording.play().catch(() => {
+        if (version === playbackVersion) activeRecording = null;
+    });
+}

@@ -2,6 +2,18 @@ const BELL_AUDIO_URL =
     `${import.meta.env.BASE_URL}audio/Winner_Dings_for_54321-Bingo.mp3`;
 
 let winnerAudio: HTMLAudioElement | null = null;
+let pendingBellCallback: (() => void) | null = null;
+let bellWatchdog: ReturnType<typeof setTimeout> | null = null;
+let bellVersion = 0;
+
+export function cancelWinnerChimeCallback(): void {
+    pendingBellCallback = null;
+}
+
+function clearBellWatchdog(): void {
+    if (bellWatchdog !== null) clearTimeout(bellWatchdog);
+    bellWatchdog = null;
+}
 
 function getWinnerAudio(): HTMLAudioElement | null {
     if (typeof window === "undefined") {
@@ -27,11 +39,16 @@ export function unlockWinnerChime(): void {
 }
 
 export function stopWinnerChime(): void {
+    bellVersion++;
+    cancelWinnerChimeCallback();
+    clearBellWatchdog();
     try {
         if (!winnerAudio) {
             return;
         }
 
+        winnerAudio.onended = null;
+        winnerAudio.onerror = null;
         winnerAudio.pause();
         winnerAudio.currentTime = 0;
     } catch {
@@ -39,20 +56,36 @@ export function stopWinnerChime(): void {
     }
 }
 
-export function playWinnerChime(): void {
+export function playWinnerChime(onFinished?: () => void): void {
     try {
         const audio = getWinnerAudio();
 
         if (!audio) {
+            onFinished?.();
             return;
         }
 
         stopWinnerChime();
-
-        void audio.play().catch(() => {
-            // Browser audio restrictions must not interrupt gameplay.
-        });
+        const version = bellVersion;
+        pendingBellCallback = onFinished ?? null;
+        let finished = false;
+        const finish = () => {
+            if (finished || version !== bellVersion) return;
+            finished = true;
+            clearBellWatchdog();
+            audio.onended = null;
+            audio.onerror = null;
+            const callback = pendingBellCallback;
+            pendingBellCallback = null;
+            callback?.();
+        };
+        audio.onended = finish;
+        audio.onerror = finish;
+        // If a TV browser never reports an ending, don't lose the announcement.
+        bellWatchdog = setTimeout(finish, 15000);
+        void audio.play().catch(finish);
     } catch {
-        // Winner detection continues even if audio playback fails.
+        // Audio is optional; announce the winner even when the bell fails.
+        onFinished?.();
     }
 }

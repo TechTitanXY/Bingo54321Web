@@ -192,7 +192,7 @@ export default function PrintableCards({ onBack, view, onViewChange, onRegister 
                             <button type="button" onClick={() => setSelectedIds([])}
                                 disabled={selectedIds.length === 0}>Clear Selection</button>
                             <button type="button" onClick={() => openPreview(selectedCards)}
-                                disabled={selectedCards.length === 0}>Print Selected ({selectedCards.length})</button>
+                                disabled={selectedCards.length === 0}>Preview Selected ({selectedCards.length})</button>
                         </div>
                         <div className="bingo-library-list" aria-label="Saved Bingo cards">
                             {filteredCards.map(card => (
@@ -203,7 +203,7 @@ export default function PrintableCards({ onBack, view, onViewChange, onRegister 
                                         <span className="bingo-library-card-id">{card.id}</span>
                                     </label>
                                     <span className="bingo-library-date">{new Date(card.createdAt).toLocaleDateString()}</span>
-                                    <button type="button" onClick={() => openPreview([card])}>Print</button>
+                                    <button type="button" onClick={() => openPreview([card])}>Preview/Print</button>
                                 </div>
                             ))}
                             {!isLoading && filteredCards.length === 0 && (
