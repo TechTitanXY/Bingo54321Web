@@ -1136,6 +1136,11 @@ function App() {
                             and automatically detect winning registered cards. Set a winner limit to help
                             match the number of available prizes.
                         </p>
+                        <p style={{ margin: "10px 0 0", lineHeight: 1.5 }}>
+                            <a href={`${import.meta.env.BASE_URL}how-to-play.html`}>
+                                Read the complete Bingo instructions and hosting guide
+                            </a>
+                        </p>
                     </section>
                 </>
             )}
