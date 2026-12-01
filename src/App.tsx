@@ -1121,6 +1121,22 @@ function App() {
                             />
                         </div>
                     </section>
+                    <section
+                        className="bingo-seo-description"
+                        aria-label="About this Bingo caller"
+                        style={{ maxWidth: "900px", margin: "24px auto 8px", padding: "0 12px", textAlign: "center" }}
+                    >
+                        <h2 style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>
+                            Free Online 75-Ball Bingo Caller &amp; Printable Cards
+                        </h2>
+                        <p style={{ margin: 0, lineHeight: 1.5 }}>
+                            Host Bingo parties and small gatherings with 54321-BINGO!, a free online
+                            Bingo caller for TVs, computers, and tablets. Generate and print reusable
+                            Bingo cards, call numbers manually or automatically with voice announcements,
+                            and automatically detect winning registered cards. Set a winner limit to help
+                            match the number of available prizes.
+                        </p>
+                    </section>
                 </>
             )}
         </main>
