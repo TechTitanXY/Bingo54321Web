@@ -181,9 +181,8 @@ export interface BingoCardBackup {
 }
 
 export interface RestoreCardsResult {
-    added: number;
-    alreadyPresent: number;
     total: number;
+    cardIds: string[];
 }
 
 export async function createBingoCardBackup(): Promise<BingoCardBackup> {
@@ -281,14 +280,10 @@ function validateBackup(value: unknown): BingoCardBackup {
     };
 }
 
-function sameCardLayout(first: SavedBingoCard, second: SavedBingoCard): boolean {
-    return (["B", "I", "N", "G", "O"] as const).every(letter =>
-        first.columns[letter].every((value, index) => value === second.columns[letter][index])
-    );
-}
-
-// Every imported card and the sequence counter are committed in ONE IndexedDB
-// transaction. A conflicting ID aborts the entire operation; no overwrites.
+// Validation finishes before IndexedDB is opened. Once it succeeds, clearing the
+// old library, writing every restored card, and replacing the sequence counter
+// happen in ONE transaction. Any request error aborts the transaction, so the
+// browser keeps the complete original library rather than a partial restore.
 export async function restoreBingoCardBackup(untrustedBackup: unknown): Promise<RestoreCardsResult> {
     const backup = validateBackup(untrustedBackup);
     const database = await openDatabase();
@@ -297,44 +292,21 @@ export async function restoreBingoCardBackup(untrustedBackup: unknown): Promise<
             const transaction = database.transaction([CARD_STORE, SETTINGS_STORE], "readwrite");
             const cards = transaction.objectStore(CARD_STORE);
             const settings = transaction.objectStore(SETTINGS_STORE);
-            const existingRequest = cards.getAll();
-            const lastRequest = settings.get(LAST_ASSIGNED_KEY);
-            let added = 0;
-            let alreadyPresent = 0;
-            let failure: Error | null = null;
-            let ready = 0;
-            const merge = () => {
-                if (++ready !== 2) return;
-                const existing = existingRequest.result as SavedBingoCard[];
-                const byId = new Map(existing.map(card => [card.id, card]));
-                for (const card of backup.cards) {
-                    const found = byId.get(card.id);
-                    if (found) {
-                        if (!sameCardLayout(found, card)) {
-                            failure = new Error(`Card ${card.id} already exists with different numbers. Nothing was restored.`);
-                            transaction.abort();
-                            return;
-                        }
-                        alreadyPresent++;
-                    } else {
-                        cards.add(card);
-                        added++;
-                    }
-                }
-                const highestExisting = existing.reduce((max, card) => Math.max(max, sequenceFromCardId(card.id)), 0);
-                const storedLast = lastRequest.result;
-                const last = Number.isSafeInteger(storedLast) ? storedLast as number : 0;
-                settings.put(Math.max(last, highestExisting, backup.lastAssignedSequence), LAST_ASSIGNED_KEY);
-            };
-            existingRequest.onsuccess = merge;
-            lastRequest.onsuccess = merge;
+
+            let queueError: unknown;
             transaction.oncomplete = () => resolve({
-                added, alreadyPresent, total: added + alreadyPresent
+                total: backup.cards.length,
+                cardIds: backup.cards.map(card => card.id)
             });
-            transaction.onabort = () => reject(failure ?? transaction.error ?? new Error("Restore failed; no cards were changed."));
-            transaction.onerror = () => {
-                // onabort reports the transaction's final result.
-            };
+            transaction.onabort = () => reject(queueError ?? transaction.error ?? new Error("Restore failed; no cards were changed."));
+            try {
+                cards.clear();
+                for (const card of backup.cards) cards.add(card);
+                settings.put(backup.lastAssignedSequence, LAST_ASSIGNED_KEY);
+            } catch (error) {
+                queueError = error;
+                transaction.abort();
+            }
         });
     } finally {
         database.close();

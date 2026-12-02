@@ -191,10 +191,12 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                 <p>
                     To recover the original Card IDs and their exact numbers, open
                     <strong> Options → Restore Cards</strong>, choose that backup file, and confirm.
-                    Existing cards are kept; matching cards are skipped, and conflicting IDs
-                    stop the entire import without overwriting any card. The numbering sequence
-                    is preserved, so newly generated cards don't reuse previously assigned IDs.
-                    Restoration is available only before a game starts.
+                    The backup replaces the current saved-card library after the complete file is
+                    validated. If validation or storage fails, the original library is preserved.
+                    Active registrations are kept only for Card IDs present in the restored library.
+                    The numbering sequence from the backup is restored, so newly generated cards
+                    don't reuse previously assigned IDs. Restoration is available only before a
+                    game starts.
                 </p>
                 <p>
                     <strong>Important:</strong> Download an updated backup whenever you generate

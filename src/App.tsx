@@ -767,7 +767,7 @@ function App() {
             return;
         }
         if (!window.confirm(
-            `Restore cards from ${file.name}? Existing cards will be kept. Conflicting Card IDs will cancel the entire restore.`
+            `Restore cards from ${file.name}? This will replace your entire saved-card library. Cards that are not in this backup will be removed. Active registrations for removed cards will also be removed. Continue?`
         )) return;
         setBackupBusy(true);
         try {
@@ -776,8 +776,10 @@ function App() {
             if (calledNumbers.length > 0) throw new Error("Finish the current game before restoring cards.");
             const result = await restoreBingoCardBackup(backupData);
             await reloadCardLibrary();
+            const restoredIds = new Set(result.cardIds);
+            setActiveCardIds(current => current.filter(id => restoredIds.has(id)));
             setLibraryRevision(previous => previous + 1);
-            setBackupMessage(`Restore complete: ${result.added} card(s) added, ${result.alreadyPresent} already present. ${result.total} card(s) verified from the backup.`);
+            setBackupMessage(`Restore complete: the saved-card library now contains exactly ${result.total} card(s) from the backup.`);
         } catch (error) {
             setBackupError(error instanceof Error ? error.message : "The backup could not be restored. No cards were changed.");
         } finally {
