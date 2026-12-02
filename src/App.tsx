@@ -1013,7 +1013,7 @@ function App() {
                 <>
                     <header className="bingo-header">
                         <h1>54321-BINGO!</h1>
-                        <p>Turn Your TV Into a Bingo Hall!</p>
+                        <p>Host a bingo game, print reusable cards, and check winners against the numbers called.</p>
                         <div className="bingo-game-header-actions">
                             <button type="button" className="bingo-options-button" onClick={handleOpenOptions}>
                                 Options
