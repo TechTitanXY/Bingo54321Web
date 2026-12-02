@@ -137,7 +137,7 @@ export default function PrintableCards({ onBack, view, onViewChange, onRegister 
     return (
         <section className="bingo-print-view">
             <div className="bingo-print-toolbar">
-                <h2>{view === "saved" ? "Saved Bingo Cards" : view === "preview" ? "Bingo Card Preview" : "Print Bingo Cards"}</h2>
+                <h2>{view === "saved" ? "Current Card Library" : view === "preview" ? "Bingo Card Preview" : "Print Bingo Cards"}</h2>
 
                 <div className="bingo-library-navigation">
                     {view !== "generate" && (
@@ -147,7 +147,7 @@ export default function PrintableCards({ onBack, view, onViewChange, onRegister 
                     )}
                     {view !== "saved" && (
                         <button type="button" onClick={showSavedCards} disabled={isSaving}>
-                            Saved Cards ({savedCards.length})
+                            Current Card Library ({savedCards.length})
                         </button>
                     )}
                     <button type="button" onClick={onBack} disabled={isSaving} className="print-back-button">
@@ -177,7 +177,7 @@ export default function PrintableCards({ onBack, view, onViewChange, onRegister 
 
                 {view === "saved" && (
                     <>
-                        <p>{isLoading ? "Loading saved cards..." : `${savedCards.length} saved card(s) in this browser.`}</p>
+                        <p>{isLoading ? "Loading current cards..." : `${savedCards.length} card(s) stored in this browser. Use Backup Cards in Options to download a copy.`}</p>
                         <div className="bingo-library-actions">
                             <label htmlFor="bingo-card-search">Find Card ID</label>
                             <input
@@ -207,7 +207,7 @@ export default function PrintableCards({ onBack, view, onViewChange, onRegister 
                                 </div>
                             ))}
                             {!isLoading && filteredCards.length === 0 && (
-                                <p>{savedCards.length === 0 ? "No cards saved yet. Generate a batch to get started." : "No matching Card IDs."}</p>
+                                <p>{savedCards.length === 0 ? "The library is empty. Generate cards or restore a backup from Options." : "No matching Card IDs."}</p>
                             )}
                         </div>
                     </>
@@ -220,7 +220,7 @@ export default function PrintableCards({ onBack, view, onViewChange, onRegister 
                             <button type="button" onClick={() => window.print()} disabled={cards.length === 0}>
                                 Print Cards
                             </button>
-                            <button type="button" onClick={showSavedCards}>Back to Saved Cards</button>
+                            <button type="button" onClick={showSavedCards}>Back to Current Card Library</button>
                             <button type="button" className="bingo-register-preview-button" onClick={onRegister} disabled={isSaving || cards.length === 0}>
                                 Register Active Cards
                             </button>

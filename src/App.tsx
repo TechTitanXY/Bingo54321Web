@@ -3,7 +3,7 @@ import BingoBoard from "./components/BingoBoard";
 import { callNextNumber } from "./services/bingoService";
 import type { BingoCall } from "./types/bingoTypes";
 import type { SavedBingoCard } from "./services/bingoCardStorage";
-import { createBingoCardBackup, getSavedBingoCards, restoreBingoCardBackup } from "./services/bingoCardStorage";
+import { clearBingoCardLibrary, createBingoCardBackup, getSavedBingoCards, restoreBingoCardBackup } from "./services/bingoCardStorage";
 import { findBingoWinners } from "./services/bingoWinnerService";
 import BingoWinners from "./components/BingoWinners";
 import { cancelWinnerChimeCallback, playWinnerChime, stopWinnerChime, unlockWinnerChime } from "./services/bingoWinnerChime";
@@ -365,8 +365,8 @@ function App() {
     }, [activeCardIds, cardLibrary]);
     const missingRegistration = registeredCards.length !== activeCardIds.length;
     // Don't call when a registration cannot be checked: it could hide a legitimate winner.
-    const cardsUnavailable = activeCardIds.length > 0 &&
-        (libraryLoading || Boolean(libraryError) || missingRegistration);
+    const cardsUnavailable = backupBusy || (activeCardIds.length > 0 &&
+        (libraryLoading || Boolean(libraryError) || missingRegistration));
     const winners = useMemo(
         () => findBingoWinners(registeredCards, calledNumbers),
         [registeredCards, calledNumbers]
@@ -787,6 +787,33 @@ function App() {
         }
     }
 
+    async function handleClearCardLibrary() {
+        if (backupBusy || calledNumbers.length > 0 || autoRunning) return;
+        setBackupError("");
+        setBackupMessage("");
+        setBackupBusy(true);
+        try {
+            const cards = await getSavedBingoCards();
+            if (cards.length === 0 && activeCardIds.length === 0) {
+                setBackupMessage("The current card library is already empty.");
+                return;
+            }
+            if (!window.confirm(
+                `Clear the current card library? This removes all ${cards.length} card(s) stored in this browser and clears active registrations. Downloaded backup files will still be available.`
+            )) return;
+            await clearBingoCardLibrary();
+            setCardLibrary([]);
+            setLibraryError("");
+            setActiveCardIds([]);
+            setLibraryRevision(previous => previous + 1);
+            setBackupMessage("Current card library and active registrations cleared.");
+        } catch (error) {
+            setBackupError(error instanceof Error ? error.message : "Could not clear the current card library.");
+        } finally {
+            setBackupBusy(false);
+        }
+    }
+
     const automaticButtonText = autoRunning
         ? "Pause Auto"
         : autoHasStarted
@@ -898,8 +925,8 @@ function App() {
                         {wakeLockMessage && <p className="bingo-wake-status" role="status">{wakeLockMessage}</p>}
                     </section>
                     <section className="bingo-backup-card" aria-labelledby="bingo-backup-heading">
-                        <h2 id="bingo-backup-heading">Protect Your Saved Cards</h2>
-                        <p>Download a backup of every saved Bingo card before clearing browser site data or changing computers.</p>
+                        <h2 id="bingo-backup-heading">Current Card Library</h2>
+                        <p>Your current cards are stored in this browser. Use Backup Cards to download a separate copy you can restore later.</p>
                         <div className="bingo-backup-actions">
                             <button type="button" disabled={backupBusy} onClick={() => void handleBackupCards()}>
                                 {backupBusy ? "Working..." : "Backup Cards"}
@@ -907,6 +934,10 @@ function App() {
                             <button type="button" disabled={backupBusy || calledNumbers.length > 0}
                                 onClick={() => restoreFileRef.current?.click()}>
                                 Restore Cards
+                            </button>
+                            <button type="button" disabled={backupBusy || calledNumbers.length > 0 || autoRunning}
+                                onClick={() => void handleClearCardLibrary()}>
+                                Clear Current Library
                             </button>
                             <input ref={restoreFileRef} type="file" accept=".json,application/json"
                                 aria-label="Choose a Bingo card backup file" className="bingo-backup-file"

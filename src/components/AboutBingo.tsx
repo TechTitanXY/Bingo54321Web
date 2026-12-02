@@ -77,7 +77,7 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                 <p>
                     Print the preview, or choose <strong>Register Active Cards</strong> right there
                     to select today's participants without going back through Options. You can also
-                    open <strong>Saved Cards</strong> to find and reprint specific cards later.
+                    open <strong>Current Card Library</strong> to find and reprint specific cards later.
                     Use <strong>Preview/Print</strong> for an individual saved card, or select several
                     cards and choose <strong>Preview Selected (#)</strong> to review them together.
                     On the preview screen, choose <strong>Print Cards</strong> to open the browser's
@@ -199,6 +199,12 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
                     game starts.
                 </p>
                 <p>
+                    To start with an empty library, choose <strong>Options → Clear Current Library</strong>
+                    before calling the first number. This removes the cards and active registrations
+                    from this browser. Downloaded backups remain available, and the Card ID counter
+                    is kept when you clear the library.
+                </p>
+                <p>
                     <strong>Important:</strong> Download an updated backup whenever you generate
                     additional cards. A backup cannot recover cards created after that file was
                     downloaded. Without a backup, deleted browser storage usually cannot be recovered.
@@ -256,7 +262,7 @@ export default function AboutBingo({ onBack, backLabel }: AboutBingoProps) {
             <section>
                 <h2>Frequently asked questions</h2>
                 <h3>Can I reprint a card?</h3>
-                <p>Yes. Use Saved Cards to find its Card ID, choose <strong>Preview/Print</strong>,
+                <p>Yes. Use Current Card Library to find its Card ID, choose <strong>Preview/Print</strong>,
                     and then <strong>Print Cards</strong> from the preview screen.</p>
                 <h3>Can a printed card win without being registered?</h3>
                 <p>Not through automatic detection. Register each participating Card ID before calling begins.</p>

@@ -138,6 +138,21 @@ export async function saveBingoCards(cards: BingoCard[]): Promise<SavedBingoCard
     }
 }
 
+export async function clearBingoCardLibrary(): Promise<void> {
+    const database = await openDatabase();
+    try {
+        await new Promise<void>((resolve, reject) => {
+            // Leave the ID counter intact so clearing does not reuse printed IDs.
+            const transaction = database.transaction(CARD_STORE, "readwrite");
+            transaction.oncomplete = () => resolve();
+            transaction.onabort = () => reject(transaction.error ?? new Error("Could not clear the current card library."));
+            transaction.objectStore(CARD_STORE).clear();
+        });
+    } finally {
+        database.close();
+    }
+}
+
 export async function getSavedBingoCards(): Promise<SavedBingoCard[]> {
     const database = await openDatabase();
     try {
