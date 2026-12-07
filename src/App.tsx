@@ -1011,149 +1011,151 @@ function App() {
                 </section>
             ) : (
                 <>
-                    <header className="bingo-header">
-                        <h1>54321-BINGO!</h1>
-                        <p>Host a bingo game, print reusable cards, and check winners against the numbers called.</p>
-                        <div className="bingo-game-header-actions">
-                            <button type="button" className="bingo-options-button" onClick={handleOpenOptions}>
-                                Options
-                            </button>
-                            <button type="button" className="bingo-options-button bingo-about-shortcut" onClick={() => handleOpenAbout(false)}>
-                                How to Play
-                            </button>
-                        </div>
-                    </header>
-                    <p className="bingo-active-status" role="status">
-                        <span>Active Cards: <strong>{activeCardIds.length}</strong></span>
-                        {winnerLimitEnabled && (
-                            <span>Remaining Winners: <strong>{remainingWinners} of {effectiveWinnerLimit}</strong></span>
+                    <div className="bingo-play-area">
+                        <header className="bingo-header">
+                            <h1>54321-BINGO!</h1>
+                            <p>Host a bingo game, print reusable cards, and check winners against the numbers called.</p>
+                            <div className="bingo-game-header-actions">
+                                <button type="button" className="bingo-options-button" onClick={handleOpenOptions}>
+                                    Options
+                                </button>
+                                <button type="button" className="bingo-options-button bingo-about-shortcut" onClick={() => handleOpenAbout(false)}>
+                                    How to Play
+                                </button>
+                            </div>
+                        </header>
+                        <p className="bingo-active-status" role="status">
+                            <span>Active Cards: <strong>{activeCardIds.length}</strong></span>
+                            {winnerLimitEnabled && (
+                                <span>Remaining Winners: <strong>{remainingWinners} of {effectiveWinnerLimit}</strong></span>
+                            )}
+                        </p>
+                        <section className="current-call-panel">
+                            <h2>Current Number</h2>
+
+                            <div className="current-call-number">
+                                {completionPhase === "message"
+                                    ? "GAME COMPLETE!"
+                                    : currentCall
+                                        ? currentCall.display
+                                        : "READY!"}
+                            </div>
+
+                            <p>
+                                {calledNumbers.length === 75
+                                    ? "All 75 numbers have been called!"
+                                    : `${calledNumbers.length} of 75 numbers called`}
+                            </p>
+                        </section>
+
+                        {libraryError && activeCardIds.length > 0 && (
+                            <p className="bingo-storage-error" role="alert">Winner detection unavailable: {libraryError}</p>
                         )}
-                    </p>
-                    <section className="current-call-panel">
-                        <h2>Current Number</h2>
-
-                        <div className="current-call-number">
-                            {completionPhase === "message"
-                                ? "GAME COMPLETE!"
-                                : currentCall
-                                    ? currentCall.display
-                                    : "READY!"}
-                        </div>
-
-                        <p>
-                            {calledNumbers.length === 75
-                                ? "All 75 numbers have been called!"
-                                : `${calledNumbers.length} of 75 numbers called`}
-                        </p>
-                    </section>
-
-                    {libraryError && activeCardIds.length > 0 && (
-                        <p className="bingo-storage-error" role="alert">Winner detection unavailable: {libraryError}</p>
-                    )}
-                    {!libraryLoading && !libraryError && missingRegistration && (
-                        <p className="bingo-storage-error" role="alert">
-                            Some registered cards are missing from this browser's library. Restore them before calling numbers.
-                        </p>
-                    )}
-                    {winnerNotice && calledNumbers.length > 0 && (
-                        <p className="bingo-winner-notice" role="status">{winnerNotice}</p>
-                    )}
-                    {pendingWinnerIds.length > 0 ? null : allRegisteredCardsWon ? (
-                        <p className="bingo-game-complete-notice" role="status">
-                            All registered cards have won! Game complete.
-                        </p>
-                    ) : winnerLimitReached ? (
-                        <p className="bingo-game-complete-notice" role="status">
-                            Winner limit of {winnerLimitCount} reached!
-                            {winners.length > winnerLimitCount &&
-                                ` ${winners.length} cards won because of simultaneous Bingo wins.`}
-                            {" "}Game complete.
-                        </p>
-                    ) : null}
+                        {!libraryLoading && !libraryError && missingRegistration && (
+                            <p className="bingo-storage-error" role="alert">
+                                Some registered cards are missing from this browser's library. Restore them before calling numbers.
+                            </p>
+                        )}
+                        {winnerNotice && calledNumbers.length > 0 && (
+                            <p className="bingo-winner-notice" role="status">{winnerNotice}</p>
+                        )}
+                        {pendingWinnerIds.length > 0 ? null : allRegisteredCardsWon ? (
+                            <p className="bingo-game-complete-notice" role="status">
+                                All registered cards have won! Game complete.
+                            </p>
+                        ) : winnerLimitReached ? (
+                            <p className="bingo-game-complete-notice" role="status">
+                                Winner limit of {winnerLimitCount} reached!
+                                {winners.length > winnerLimitCount &&
+                                    ` ${winners.length} cards won because of simultaneous Bingo wins.`}
+                                {" "}Game complete.
+                            </p>
+                        ) : null}
 
 
-                    <section className="bingo-game-layout" aria-label="Bingo board and host controls">
-                        <div className="bingo-board-container">
-                            <BingoBoard calledNumbers={calledNumbers} />
-                        </div>
-                        <div className="bingo-host-panel">
-                            <section className="bingo-controls">
-                                <button
-                                    type="button"
-                                    onClick={handleNextNumber}
-                                    disabled={isGameComplete || autoRunning || cardsUnavailable}
-                                >
-                                    Call Next Number
-                                </button>
-
-                                <button
-                                    type="button"
-                                    className="new-game-button"
-                                    onClick={handleNewGame}
-                                >
-                                    New Game
-                                </button>
-
-                                <button
-                                    type="button"
-                                    className="bingo-bell-button"
-                                    onClick={() => {
-                                        unlockWinnerChime();
-                                        if (winnerBellEnabled) stopWinnerChime();
-                                        setWinnerBellEnabled(enabled => !enabled);
-                                    }}
-                                    aria-pressed={winnerBellEnabled}
-                                >
-                                    Bell: {winnerBellEnabled ? "On" : "Off"}
-                                </button>
-
-                                <button
-                                    type="button"
-                                    className="voice-button"
-                                    onClick={handleToggleVoice}
-                                    disabled={!voiceSupported}
-                                    aria-pressed={voiceEnabled}
-                                >
-                                    {voiceSupported
-                                        ? `Voice: ${voiceEnabled ? "On" : "Off"}`
-                                        : "Voice Unavailable"}
-                                </button>
-
-                                <label className="bingo-interval-label">
-                                    Every
-                                    <select
-                                        value={intervalSeconds}
-                                        onChange={event =>
-                                            setIntervalSeconds(
-                                                Number(event.target.value)
-                                            )
-                                        }
-                                        aria-label="Automatic calling interval"
+                        <section className="bingo-game-layout" aria-label="Bingo board and host controls">
+                            <div className="bingo-board-container">
+                                <BingoBoard calledNumbers={calledNumbers} />
+                            </div>
+                            <div className="bingo-host-panel">
+                                <section className="bingo-controls">
+                                    <button
+                                        type="button"
+                                        onClick={handleNextNumber}
+                                        disabled={isGameComplete || autoRunning || cardsUnavailable}
                                     >
-                                        <option value={5}>5 sec</option>
-                                        <option value={10}>10 sec</option>
-                                        <option value={15}>15 sec</option>
-                                        <option value={20}>20 sec</option>
-                                    </select>
-                                </label>
+                                        Call Next Number
+                                    </button>
 
-                                <button
-                                    type="button"
-                                    className="auto-button"
-                                    onClick={handleAutomaticToggle}
-                                    disabled={isGameComplete || cardsUnavailable}
-                                    aria-pressed={autoRunning}
-                                >
-                                    {automaticButtonText}
-                                </button>
-                            </section>
-                            <BingoWinners
-                                winners={visibleWinners}
-                                celebratingIds={celebratingIds}
-                                registeredCount={activeCardIds.length}
-                            />
-                        </div>
-                    </section>
+                                    <button
+                                        type="button"
+                                        className="new-game-button"
+                                        onClick={handleNewGame}
+                                    >
+                                        New Game
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="bingo-bell-button"
+                                        onClick={() => {
+                                            unlockWinnerChime();
+                                            if (winnerBellEnabled) stopWinnerChime();
+                                            setWinnerBellEnabled(enabled => !enabled);
+                                        }}
+                                        aria-pressed={winnerBellEnabled}
+                                    >
+                                        Bell: {winnerBellEnabled ? "On" : "Off"}
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="voice-button"
+                                        onClick={handleToggleVoice}
+                                        disabled={!voiceSupported}
+                                        aria-pressed={voiceEnabled}
+                                    >
+                                        {voiceSupported
+                                            ? `Voice: ${voiceEnabled ? "On" : "Off"}`
+                                            : "Voice Unavailable"}
+                                    </button>
+
+                                    <label className="bingo-interval-label">
+                                        Every
+                                        <select
+                                            value={intervalSeconds}
+                                            onChange={event =>
+                                                setIntervalSeconds(
+                                                    Number(event.target.value)
+                                                )
+                                            }
+                                            aria-label="Automatic calling interval"
+                                        >
+                                            <option value={5}>5 sec</option>
+                                            <option value={10}>10 sec</option>
+                                            <option value={15}>15 sec</option>
+                                            <option value={20}>20 sec</option>
+                                        </select>
+                                    </label>
+
+                                    <button
+                                        type="button"
+                                        className="auto-button"
+                                        onClick={handleAutomaticToggle}
+                                        disabled={isGameComplete || cardsUnavailable}
+                                        aria-pressed={autoRunning}
+                                    >
+                                        {automaticButtonText}
+                                    </button>
+                                </section>
+                                <BingoWinners
+                                    winners={visibleWinners}
+                                    celebratingIds={celebratingIds}
+                                    registeredCount={activeCardIds.length}
+                                />
+                            </div>
+                        </section>
+                    </div>
                     <section
                         className="bingo-seo-description"
                         aria-label="About this Bingo caller"

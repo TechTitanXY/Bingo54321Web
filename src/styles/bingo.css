@@ -68,65 +68,65 @@
     }
 }
 
-    /* Main application layout */
+/* Main application layout */
 
-    .bingo-app {
-        width: 100%;
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 20px;
-        font-family: Arial, Helvetica, sans-serif;
-        color: #1e293b;
-    }
+.bingo-app {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+}
 
-    .bingo-header {
-        text-align: center;
-        margin-bottom: 20px;
-    }
+.bingo-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
 
-        .bingo-header h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            color: #173d75;
-            margin: 0;
-        }
-
-        .bingo-header p {
-            font-size: 1.2rem;
-            margin: 8px 0;
-        }
-
-    .current-call-panel {
-        background-color: #173d75;
-        color: white;
-        border-radius: 12px;
-        padding: 18px;
-        text-align: center;
-        margin-bottom: 18px;
-    }
-
-        .current-call-panel h2 {
-            font-size: 1.2rem;
-            margin: 0;
-        }
-
-    .current-call-number {
-        font-size: clamp(3rem, 8vw, 6rem);
-        font-weight: 800;
-        color: #facc15;
-        margin: 10px 0;
-    }
-
-    .current-call-panel p {
+    .bingo-header h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        color: #173d75;
         margin: 0;
     }
 
-    .bingo-controls {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px;
-        margin-bottom: 24px;
+    .bingo-header p {
+        font-size: 1.2rem;
+        margin: 8px 0;
     }
+
+.current-call-panel {
+    background-color: #173d75;
+    color: white;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+    .current-call-panel h2 {
+        font-size: 1.2rem;
+        margin: 0;
+    }
+
+.current-call-number {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    color: #facc15;
+    margin: 10px 0;
+}
+
+.current-call-panel p {
+    margin: 0;
+}
+
+.bingo-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 24px;
+}
 
     .bingo-controls button {
         padding: 14px 24px;
@@ -139,35 +139,35 @@
         cursor: pointer;
     }
 
-    .bingo-controls button:hover {
-        background-color: #15803d;
-    }
+        .bingo-controls button:hover {
+            background-color: #15803d;
+        }
 
-    .bingo-controls button:disabled {
-        background-color: #94a3b8;
-        cursor: not-allowed;
-    }
+        .bingo-controls button:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
 
     .bingo-controls .new-game-button {
         background-color: #475569;
     }
 
-    .bingo-controls .new-game-button:hover {
-        background-color: #334155;
-    }
+        .bingo-controls .new-game-button:hover {
+            background-color: #334155;
+        }
 
 
     .bingo-controls .voice-button {
         background-color: #2563eb;
     }
 
-    .bingo-controls .voice-button:hover:not(:disabled) {
-        background-color: #1d4ed8;
-    }
+        .bingo-controls .voice-button:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
 
-    .bingo-controls .voice-button:disabled {
-        background-color: #94a3b8;
-    }
+        .bingo-controls .voice-button:disabled {
+            background-color: #94a3b8;
+        }
 
 /* Automatic calling controls */
 
@@ -441,28 +441,38 @@
     gap: 10px;
     margin: 12px 0;
 }
-.bingo-library-navigation button,
-.bingo-library-actions button,
-.bingo-library-card-row button {
-    padding: 10px 14px;
-    border: 0;
-    border-radius: 7px;
-    background: #173d75;
-    color: #fff;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-}
-.bingo-library-navigation .print-back-button { background: #173d75; }
-.bingo-library-navigation button:disabled,
-.bingo-library-actions button:disabled { background: #94a3b8; cursor: not-allowed; }
-.bingo-library-actions input[type="search"] {
-    padding: 10px;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-    width: 190px;
-    max-width: 100%;
-}
+
+    .bingo-library-navigation button,
+    .bingo-library-actions button,
+    .bingo-library-card-row button {
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 7px;
+        background: #173d75;
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .bingo-library-navigation .print-back-button {
+        background: #173d75;
+    }
+
+    .bingo-library-navigation button:disabled,
+    .bingo-library-actions button:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+    }
+
+    .bingo-library-actions input[type="search"] {
+        padding: 10px;
+        border: 1px solid #94a3b8;
+        border-radius: 6px;
+        width: 190px;
+        max-width: 100%;
+    }
+
 .bingo-library-list {
     width: min(100%, 800px);
     margin: 16px auto 20px;
@@ -472,7 +482,11 @@
     border: 1px solid #cbd5e1;
     border-radius: 8px;
 }
-.bingo-library-list > p { padding: 16px; }
+
+    .bingo-library-list > p {
+        padding: 16px;
+    }
+
 .bingo-library-card-row {
     display: flex;
     align-items: center;
@@ -481,24 +495,50 @@
     padding: 10px 12px;
     border-bottom: 1px solid #e2e8f0;
 }
-.bingo-library-card-row:last-child { border-bottom: 0; }
-.bingo-library-card-row label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
+
+    .bingo-library-card-row:last-child {
+        border-bottom: 0;
+    }
+
+    .bingo-library-card-row label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+    }
+
+    .bingo-library-card-row input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+    }
+
+.bingo-library-card-id {
+    font-weight: 700;
+    font-family: monospace;
 }
-.bingo-library-card-row input[type="checkbox"] { width: 18px; height: 18px; }
-.bingo-library-card-id { font-weight: 700; font-family: monospace; }
-.bingo-library-date { color: #475569; font-size: 0.9rem; }
-.bingo-storage-error { color: #b91c1c; font-weight: 600; }
+
+.bingo-library-date {
+    color: #475569;
+    font-size: 0.9rem;
+}
+
+.bingo-storage-error {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
 @media (max-width: 600px) {
-    .bingo-library-card-row { flex-wrap: wrap; }
+    .bingo-library-card-row {
+        flex-wrap: wrap;
+    }
 }
+
 @media print {
     .bingo-library-navigation,
     .bingo-library-actions,
-    .bingo-library-list { display: none !important; }
+    .bingo-library-list {
+        display: none !important;
+    }
 }
 
 /* Phase 3: active card registration. Register only while the caller is READY. */
@@ -510,11 +550,13 @@
     gap: 10px;
     margin-top: 14px;
 }
+
 .bingo-header-actions .print-cards-button {
     position: static;
     transform: none;
     margin: 0;
 }
+
 .register-cards-button,
 .bingo-active-actions button {
     padding: 10px 14px;
@@ -526,13 +568,34 @@
     font-weight: 700;
     cursor: pointer;
 }
-.register-cards-button:hover,
-.bingo-active-actions button:hover:not(:disabled) { background: #285394; }
-.bingo-active-actions button:disabled { background: #94a3b8; cursor: not-allowed; }
-.bingo-active-view { text-align: center; }
-.bingo-active-view h2 { color: #173d75; }
-.bingo-active-count, .bingo-active-status { text-align: center; color: #173d75; }
-.bingo-active-status { margin: 0 0 12px; }
+
+    .register-cards-button:hover,
+    .bingo-active-actions button:hover:not(:disabled) {
+        background: #285394;
+    }
+
+    .bingo-active-actions button:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+    }
+
+.bingo-active-view {
+    text-align: center;
+}
+
+    .bingo-active-view h2 {
+        color: #173d75;
+    }
+
+.bingo-active-count, .bingo-active-status {
+    text-align: center;
+    color: #173d75;
+}
+
+.bingo-active-status {
+    margin: 0 0 12px;
+}
+
 .bingo-active-actions {
     display: flex;
     flex-wrap: wrap;
@@ -541,17 +604,28 @@
     gap: 10px;
     margin: 12px 0;
 }
-.bingo-active-actions input {
-    padding: 10px;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-    width: 190px;
-    max-width: 100%;
-}
-.bingo-active-actions input.bingo-active-range { width: 80px; text-transform: uppercase; }
-.bingo-active-actions .bingo-active-save { background: #15803d; }
+
+    .bingo-active-actions input {
+        padding: 10px;
+        border: 1px solid #94a3b8;
+        border-radius: 6px;
+        width: 190px;
+        max-width: 100%;
+    }
+
+        .bingo-active-actions input.bingo-active-range {
+            width: 80px;
+            text-transform: uppercase;
+        }
+
+    .bingo-active-actions .bingo-active-save {
+        background: #15803d;
+    }
+
 @media print {
-    .bingo-active-status, .bingo-header-actions, .bingo-active-view { display: none !important; }
+    .bingo-active-status, .bingo-header-actions, .bingo-active-view {
+        display: none !important;
+    }
 }
 
 /* Phase 4: keep the caller board and winners side by side, centered as one unit. */
@@ -564,7 +638,11 @@
     max-width: 1060px;
     margin: 0 auto;
 }
-.bingo-board-container { min-width: 0; }
+
+.bingo-board-container {
+    min-width: 0;
+}
+
 .bingo-winners-panel {
     min-width: 0;
     background: #fff;
@@ -574,9 +652,22 @@
     color: #173d75;
     text-align: center;
 }
-.bingo-winners-panel h2 { margin: 0 0 10px; font-size: 1.35rem; }
-.bingo-winners-count { margin: 0 0 14px; font-weight: 700; }
-.bingo-winners-empty { color: #475569; line-height: 1.4; }
+
+    .bingo-winners-panel h2 {
+        margin: 0 0 10px;
+        font-size: 1.35rem;
+    }
+
+.bingo-winners-count {
+    margin: 0 0 14px;
+    font-weight: 700;
+}
+
+.bingo-winners-empty {
+    color: #475569;
+    line-height: 1.4;
+}
+
 .bingo-winners-list {
     display: grid;
     gap: 9px;
@@ -586,17 +677,29 @@
     max-height: 600px;
     overflow-y: auto;
 }
-.bingo-winners-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    background: #edf3fa;
-    border-radius: 7px;
-    padding: 10px 8px;
-}
-.bingo-winners-list strong { font-size: 1.35rem; }
-.bingo-winners-list span { font-size: 0.8rem; color: #475569; }
-.bingo-winners-list li.bingo-winner-new { background: #fef08a; }
+
+    .bingo-winners-list li {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        background: #edf3fa;
+        border-radius: 7px;
+        padding: 10px 8px;
+    }
+
+    .bingo-winners-list strong {
+        font-size: 1.35rem;
+    }
+
+    .bingo-winners-list span {
+        font-size: 0.8rem;
+        color: #475569;
+    }
+
+    .bingo-winners-list li.bingo-winner-new {
+        background: #fef08a;
+    }
+
 .bingo-winner-notice {
     background: #fef9c3;
     color: #713f12;
@@ -607,12 +710,21 @@
     text-align: center;
     font-weight: 800;
 }
+
 @media (max-width: 850px) {
-    .bingo-game-layout { grid-template-columns: minmax(0, 750px); }
-    .bingo-winners-panel { width: 100%; }
+    .bingo-game-layout {
+        grid-template-columns: minmax(0, 750px);
+    }
+
+    .bingo-winners-panel {
+        width: 100%;
+    }
 }
+
 @media print {
-    .bingo-game-layout, .bingo-winner-notice { display: none !important; }
+    .bingo-game-layout, .bingo-winner-notice {
+        display: none !important;
+    }
 }
 
 /* New winners remain clearly readable while their background alternates
@@ -623,21 +735,35 @@
     border: 2px solid #b8860b;
     animation: bingo-celebrate-pulse 1.2s steps(1, end) infinite;
 }
-.bingo-winners-list li.bingo-winner-celebrating span {
-    color: #334155;
-}
+
+    .bingo-winners-list li.bingo-winner-celebrating span {
+        color: #334155;
+    }
+
 @keyframes bingo-celebrate-pulse {
-    0%, 49.999% { background: #ffd700; }
-    50%, 100% { background: #ffffff; }
+    0%, 49.999% {
+        background: #ffd700;
+    }
+
+    50%, 100% {
+        background: #ffffff;
+    }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .bingo-winners-list li.bingo-winner-celebrating {
         animation: none;
         background: #ffd700;
     }
 }
-.bingo-controls .bingo-bell-button { background-color: #a16207; }
-.bingo-controls .bingo-bell-button:hover:not(:disabled) { background-color: #854d0e; }
+
+.bingo-controls .bingo-bell-button {
+    background-color: #a16207;
+}
+
+    .bingo-controls .bingo-bell-button:hover:not(:disabled) {
+        background-color: #854d0e;
+    }
 
 /* Show a distinct end-of-game message without hiding the final called number. */
 .bingo-game-complete-notice {
@@ -651,8 +777,11 @@
     font-size: 1.1rem;
     font-weight: 800;
 }
+
 @media print {
-    .bingo-game-complete-notice { display: none !important; }
+    .bingo-game-complete-notice {
+        display: none !important;
+    }
 }
 
 /* Phase 5: optional winner limit, editable only before the first call. */
@@ -665,6 +794,7 @@
     margin: 15px auto 4px;
     color: #173d75;
 }
+
 .bingo-winner-limit-toggle,
 .bingo-winner-limit-count-label {
     display: inline-flex;
@@ -673,27 +803,37 @@
     font-weight: 600;
     cursor: pointer;
 }
-.bingo-winner-limit-toggle input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: #173d75;
+
+    .bingo-winner-limit-toggle input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #173d75;
+    }
+
+    .bingo-winner-limit-count-label input[type="number"] {
+        width: 84px;
+        padding: 8px;
+        font: inherit;
+        color: #173d75;
+        border: 1px solid #94a3b8;
+        border-radius: 6px;
+    }
+
+    .bingo-winner-limit-count-label input:disabled {
+        background: #e2e8f0;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+
+.bingo-winner-limit-off {
+    color: #475569;
+    font-size: 0.9rem;
 }
-.bingo-winner-limit-count-label input[type="number"] {
-    width: 84px;
-    padding: 8px;
-    font: inherit;
-    color: #173d75;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-}
-.bingo-winner-limit-count-label input:disabled {
-    background: #e2e8f0;
-    color: #64748b;
-    cursor: not-allowed;
-}
-.bingo-winner-limit-off { color: #475569; font-size: 0.9rem; }
+
 @media print {
-    .bingo-winner-limit-settings { display: none !important; }
+    .bingo-winner-limit-settings {
+        display: none !important;
+    }
 }
 
 
@@ -704,8 +844,17 @@
     padding: 16px 20px 26px;
     text-align: center;
 }
-.bingo-options-header h1 { color: #173d75; margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.4rem); }
-.bingo-options-header p { margin: 0 0 20px; }
+
+.bingo-options-header h1 {
+    color: #173d75;
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.bingo-options-header p {
+    margin: 0 0 20px;
+}
+
 .bingo-options-actions {
     display: flex;
     justify-content: center;
@@ -713,31 +862,48 @@
     gap: 12px;
     margin-bottom: 20px;
 }
-.bingo-options-actions .print-cards-button {
-    position: static;
-    transform: none;
-    margin: 0;
-}
-.bingo-options-actions .print-cards-button:disabled,
-.bingo-options-actions .register-cards-button:disabled {
-    background: #94a3b8;
-    cursor: not-allowed;
-}
+
+    .bingo-options-actions .print-cards-button {
+        position: static;
+        transform: none;
+        margin: 0;
+    }
+
+        .bingo-options-actions .print-cards-button:disabled,
+        .bingo-options-actions .register-cards-button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
 .bingo-options-card {
     padding: 14px 20px 20px;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
     background: #fff;
 }
-.bingo-options-card h2 { color: #173d75; margin: 0 0 12px; }
-.bingo-options-card .bingo-winner-limit-settings { margin: 0; }
-.bingo-options-registered { font-size: 1.1rem; font-weight: 600; color: #173d75; }
+
+    .bingo-options-card h2 {
+        color: #173d75;
+        margin: 0 0 12px;
+    }
+
+    .bingo-options-card .bingo-winner-limit-settings {
+        margin: 0;
+    }
+
+.bingo-options-registered {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #173d75;
+}
+
 .bingo-options-locked {
     color: #713f12;
     background: #fef9c3;
     border-radius: 6px;
     padding: 10px;
 }
+
 .bingo-options-button,
 .bingo-return-button {
     background: #173d75;
@@ -749,9 +915,16 @@
     font-weight: 700;
     cursor: pointer;
 }
-.bingo-options-button:hover,
-.bingo-return-button:hover { background: #285394; }
-.bingo-return-button { margin-top: 8px; }
+
+    .bingo-options-button:hover,
+    .bingo-return-button:hover {
+        background: #285394;
+    }
+
+.bingo-return-button {
+    margin-top: 8px;
+}
+
 .bingo-active-status {
     display: flex;
     flex-wrap: wrap;
@@ -762,30 +935,92 @@
     font-weight: 600;
     margin: 0 0 10px;
 }
-.bingo-active-status strong { font-weight: 800; }
+
+    .bingo-active-status strong {
+        font-weight: 800;
+    }
 
 /* Recover vertical space at typical desktop heights while keeping numbers legible.
    Small devices retain normal scrolling rather than squeezing the board. */
 @media screen and (min-width: 851px) and (max-height: 950px) {
-    .bingo-app { padding-top: 8px; padding-bottom: 8px; }
-    .bingo-header { margin-bottom: 8px; }
-    .bingo-header h1 { font-size: clamp(2rem, 4vh, 2.65rem); }
-    .bingo-header p { font-size: 1rem; margin: 3px 0 7px; }
-    .bingo-options-button { padding: 7px 18px; }
-    .bingo-active-status { margin-bottom: 7px; }
-    .current-call-panel { padding: 9px 16px; margin-bottom: 9px; }
-    .current-call-panel h2 { font-size: 1rem; }
-    .current-call-number { font-size: clamp(3rem, 6vh, 4.5rem); margin: 3px 0; }
-    .bingo-controls { gap: 8px; margin-bottom: 10px; }
-    .bingo-controls button { padding: 9px 14px; font-size: 1rem; }
-    .bingo-game-layout { gap: 12px; }
-    .bingo-board { gap: 5px; }
-    .bingo-column-header { padding: 4px 0; font-size: 1.65rem; }
-    .bingo-number { padding: 2px 1px; font-size: 1.12rem; }
-    .bingo-winner-notice, .bingo-game-complete-notice { margin-bottom: 8px; padding: 8px; }
+    .bingo-app {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .bingo-header {
+        margin-bottom: 8px;
+    }
+
+        .bingo-header h1 {
+            font-size: clamp(2rem, 4vh, 2.65rem);
+        }
+
+        .bingo-header p {
+            font-size: 1rem;
+            margin: 3px 0 7px;
+        }
+
+    .bingo-options-button {
+        padding: 7px 18px;
+    }
+
+    .bingo-active-status {
+        margin-bottom: 7px;
+    }
+
+    .current-call-panel {
+        padding: 9px 16px;
+        margin-bottom: 9px;
+    }
+
+        .current-call-panel h2 {
+            font-size: 1rem;
+        }
+
+    .current-call-number {
+        font-size: clamp(3rem, 6vh, 4.5rem);
+        margin: 3px 0;
+    }
+
+    .bingo-controls {
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+        .bingo-controls button {
+            padding: 9px 14px;
+            font-size: 1rem;
+        }
+
+    .bingo-game-layout {
+        gap: 12px;
+    }
+
+    .bingo-board {
+        gap: 5px;
+    }
+
+    .bingo-column-header {
+        padding: 4px 0;
+        font-size: 1.65rem;
+    }
+
+    .bingo-number {
+        padding: 2px 1px;
+        font-size: 1.12rem;
+    }
+
+    .bingo-winner-notice, .bingo-game-complete-notice {
+        margin-bottom: 8px;
+        padding: 8px;
+    }
 }
+
 @media print {
-    .bingo-options-view, .bingo-options-button, .bingo-active-status { display: none !important; }
+    .bingo-options-view, .bingo-options-button, .bingo-active-status {
+        display: none !important;
+    }
 }
 
 /* Navigation buttons use blue when available and gray only when disabled. */
@@ -794,6 +1029,7 @@
 .bingo-print-actions button:hover:not(:disabled) {
     background-color: #285394;
 }
+
 .bingo-library-navigation button:disabled {
     background-color: #94a3b8;
     cursor: not-allowed;
@@ -808,50 +1044,61 @@
         font-size: 18px;
         line-height: 1.45;
     }
+
     .bingo-options-header h1 {
         font-size: clamp(30px, 3.5vw, 36px);
         line-height: 1.2;
     }
+
     .bingo-options-header p {
         font-size: 18px;
     }
+
     .bingo-options-actions {
         gap: 14px;
         margin-bottom: 24px;
     }
-    .bingo-options-actions .print-cards-button,
-    .bingo-options-actions .register-cards-button,
-    .bingo-options-view .bingo-return-button {
-        font-size: 18px;
-        padding: 12px 20px;
-        min-height: 48px;
-    }
+
+        .bingo-options-actions .print-cards-button,
+        .bingo-options-actions .register-cards-button,
+        .bingo-options-view .bingo-return-button {
+            font-size: 18px;
+            padding: 12px 20px;
+            min-height: 48px;
+        }
+
     .bingo-options-card {
         padding: 22px 24px 26px;
     }
-    .bingo-options-card h2 {
-        font-size: 26px;
-        margin-bottom: 16px;
-    }
+
+        .bingo-options-card h2 {
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
     .bingo-options-view .bingo-winner-limit-settings {
         font-size: 18px;
         gap: 16px 20px;
     }
+
     .bingo-options-view .bingo-winner-limit-toggle,
     .bingo-options-view .bingo-winner-limit-count-label {
         font-size: 18px;
         gap: 10px;
     }
-    .bingo-options-view .bingo-winner-limit-toggle input[type="checkbox"] {
-        width: 22px;
-        height: 22px;
-    }
-    .bingo-options-view .bingo-winner-limit-count-label input[type="number"] {
-        width: 104px;
-        min-height: 46px;
-        padding: 8px 12px;
-        font-size: 18px;
-    }
+
+        .bingo-options-view .bingo-winner-limit-toggle input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+        }
+
+        .bingo-options-view .bingo-winner-limit-count-label input[type="number"] {
+            width: 104px;
+            min-height: 46px;
+            padding: 8px 12px;
+            font-size: 18px;
+        }
+
     .bingo-options-view .bingo-winner-limit-off,
     .bingo-options-locked,
     .bingo-options-registered {
@@ -863,17 +1110,20 @@
         font-size: 18px;
         line-height: 1.45;
     }
+
     .bingo-print-toolbar h2 {
         font-size: 32px;
         margin-top: 8px;
         margin-bottom: 14px;
     }
+
     .bingo-print-toolbar p,
     .bingo-print-actions label,
     .bingo-library-actions label,
     .print-card-count {
         font-size: 18px;
     }
+
     .bingo-library-navigation,
     .bingo-library-actions,
     .bingo-print-actions {
@@ -881,39 +1131,47 @@
         margin-top: 16px;
         margin-bottom: 16px;
     }
-    .bingo-library-navigation button,
-    .bingo-library-actions button,
-    .bingo-library-card-row button,
-    .bingo-print-actions button {
-        padding: 12px 18px;
-        min-height: 48px;
-        font-size: 18px;
-    }
-    .bingo-print-actions input,
-    .bingo-library-actions input[type="search"] {
-        min-height: 48px;
-        padding: 10px 12px;
-        font-size: 18px;
-    }
-    .bingo-print-actions input[type="number"] {
-        width: 94px;
-    }
-    .bingo-library-actions input[type="search"] {
-        width: 230px;
-    }
+
+        .bingo-library-navigation button,
+        .bingo-library-actions button,
+        .bingo-library-card-row button,
+        .bingo-print-actions button {
+            padding: 12px 18px;
+            min-height: 48px;
+            font-size: 18px;
+        }
+
+        .bingo-print-actions input,
+        .bingo-library-actions input[type="search"] {
+            min-height: 48px;
+            padding: 10px 12px;
+            font-size: 18px;
+        }
+
+            .bingo-print-actions input[type="number"] {
+                width: 94px;
+            }
+
+        .bingo-library-actions input[type="search"] {
+            width: 230px;
+        }
+
     .bingo-print-view .bingo-library-list {
         width: min(100%, 900px);
         max-height: 560px;
     }
+
     .bingo-print-view .bingo-library-card-row {
         min-height: 62px;
         padding: 12px 16px;
         font-size: 18px;
     }
-    .bingo-print-view .bingo-library-card-row input[type="checkbox"] {
-        width: 22px;
-        height: 22px;
-    }
+
+        .bingo-print-view .bingo-library-card-row input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+        }
+
     .bingo-print-view .bingo-library-date {
         font-size: 16px;
     }
@@ -923,62 +1181,75 @@
         font-size: 18px;
         line-height: 1.45;
     }
-    .bingo-active-view h2 {
-        font-size: 32px;
-        margin: 8px 0 14px;
-    }
-    .bingo-active-view > p,
-    .bingo-active-view .bingo-active-count {
-        font-size: 18px;
-    }
-    .bingo-active-view .bingo-active-actions {
-        gap: 12px;
-        margin: 16px 0;
-    }
-    .bingo-active-view .bingo-active-actions button {
-        font-size: 18px;
-        min-height: 48px;
-        padding: 12px 18px;
-    }
-    .bingo-active-view .bingo-active-actions input {
-        font-size: 18px;
-        min-height: 48px;
-        padding: 10px 12px;
-        width: 230px;
-    }
-    .bingo-active-view .bingo-active-actions input.bingo-active-range {
-        width: 102px;
-    }
-    .bingo-active-view .bingo-library-list {
-        width: min(100%, 900px);
-        max-height: 560px;
-    }
-    .bingo-active-view .bingo-library-card-row {
-        min-height: 60px;
-        padding: 12px 16px;
-        font-size: 18px;
-    }
-    .bingo-active-view .bingo-library-card-row input[type="checkbox"] {
-        width: 22px;
-        height: 22px;
-    }
-    .bingo-active-view .bingo-library-date {
-        font-size: 16px;
-    }
+
+        .bingo-active-view h2 {
+            font-size: 32px;
+            margin: 8px 0 14px;
+        }
+
+        .bingo-active-view > p,
+        .bingo-active-view .bingo-active-count {
+            font-size: 18px;
+        }
+
+        .bingo-active-view .bingo-active-actions {
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+            .bingo-active-view .bingo-active-actions button {
+                font-size: 18px;
+                min-height: 48px;
+                padding: 12px 18px;
+            }
+
+            .bingo-active-view .bingo-active-actions input {
+                font-size: 18px;
+                min-height: 48px;
+                padding: 10px 12px;
+                width: 230px;
+            }
+
+                .bingo-active-view .bingo-active-actions input.bingo-active-range {
+                    width: 102px;
+                }
+
+        .bingo-active-view .bingo-library-list {
+            width: min(100%, 900px);
+            max-height: 560px;
+        }
+
+        .bingo-active-view .bingo-library-card-row {
+            min-height: 60px;
+            padding: 12px 16px;
+            font-size: 18px;
+        }
+
+            .bingo-active-view .bingo-library-card-row input[type="checkbox"] {
+                width: 22px;
+                height: 22px;
+            }
+
+        .bingo-active-view .bingo-library-date {
+            font-size: 16px;
+        }
 }
 
 @media screen and (max-width: 600px) {
     .bingo-options-view {
         padding: 12px;
     }
+
     .bingo-options-card {
         padding: 18px 12px;
     }
+
     .bingo-options-header h1,
     .bingo-print-toolbar h2,
     .bingo-active-view h2 {
         font-size: 28px;
     }
+
     .bingo-options-actions .print-cards-button,
     .bingo-options-actions .register-cards-button,
     .bingo-options-view .bingo-return-button,
@@ -989,6 +1260,7 @@
         font-size: 16px;
         padding: 11px 14px;
     }
+
     .bingo-library-card-row {
         gap: 8px;
     }
@@ -1021,14 +1293,14 @@
     align-items: stretch;
 }
 
-.bingo-game-screen .bingo-controls button {
-    width: 100%;
-    min-width: 0;
-    min-height: 44px;
-    padding: 8px 6px;
-    font-size: 0.88rem;
-    line-height: 1.15;
-}
+    .bingo-game-screen .bingo-controls button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 6px;
+        font-size: 0.88rem;
+        line-height: 1.15;
+    }
 
 .bingo-game-screen .bingo-interval-label {
     min-width: 0;
@@ -1039,12 +1311,12 @@
     white-space: nowrap;
 }
 
-.bingo-game-screen .bingo-interval-label select {
-    min-width: 0;
-    max-width: 88px;
-    padding: 7px 3px;
-    font-size: 0.82rem;
-}
+    .bingo-game-screen .bingo-interval-label select {
+        min-width: 0;
+        max-width: 88px;
+        padding: 7px 3px;
+        font-size: 0.82rem;
+    }
 
 .bingo-game-screen .bingo-host-panel .bingo-winners-panel {
     min-width: 0;
@@ -1056,48 +1328,79 @@
 @media screen and (min-width: 1000px) and (min-height: 760px) {
     .bingo-app.bingo-game-screen {
         box-sizing: border-box;
-        height: 100dvh;
         max-width: 1220px;
         padding: 8px 16px 12px;
-        display: flex;
-        flex-direction: column;
     }
 
-    .bingo-game-screen .bingo-header { margin-bottom: 7px; }
-    .bingo-game-screen .bingo-header h1 { font-size: clamp(2rem, 3.6vh, 2.65rem); }
-    .bingo-game-screen .bingo-header p { font-size: 1rem; margin: 3px 0 6px; }
-    .bingo-game-screen .bingo-options-button { padding: 7px 16px; }
-    .bingo-game-screen .bingo-active-status { margin-bottom: 7px; }
+    /* Fill the viewport with the game only; SEO text scrolls below it. */
+    .bingo-game-screen .bingo-play-area {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 20px); /* fallback for browsers without dvh */
+        height: calc(100dvh - 20px); /* app's top + bottom padding */
+        min-height: 0;
+    }
+
+    .bingo-game-screen .bingo-header {
+        margin-bottom: 7px;
+    }
+
+        .bingo-game-screen .bingo-header h1 {
+            font-size: clamp(2rem, 3.6vh, 2.65rem);
+        }
+
+        .bingo-game-screen .bingo-header p {
+            font-size: 1rem;
+            margin: 3px 0 6px;
+        }
+
+    .bingo-game-screen .bingo-options-button {
+        padding: 7px 16px;
+    }
+
+    .bingo-game-screen .bingo-active-status {
+        margin-bottom: 7px;
+    }
+
     .bingo-game-screen .current-call-panel {
         flex-shrink: 0;
         padding: 8px 14px;
         margin-bottom: 10px;
     }
+
     .bingo-game-screen .current-call-number {
         font-size: clamp(3rem, 6vh, 4.5rem);
         margin: 2px 0;
     }
+
     .bingo-game-screen .bingo-winner-notice,
     .bingo-game-screen .bingo-game-complete-notice {
         flex-shrink: 0;
         margin-bottom: 7px;
         padding: 7px;
     }
+
     .bingo-game-screen .bingo-game-layout {
         flex: 1 1 auto;
         min-height: 0;
         align-items: stretch;
     }
+
     .bingo-game-screen .bingo-board-container,
     .bingo-game-screen .bingo-board,
     .bingo-game-screen .bingo-column {
         height: 100%;
         min-height: 0;
     }
-    .bingo-game-screen .bingo-board { gap: 5px; }
+
+    .bingo-game-screen .bingo-board {
+        gap: 5px;
+    }
+
     .bingo-game-screen .bingo-column {
         grid-template-rows: repeat(16, minmax(0, 1fr));
     }
+
     .bingo-game-screen .bingo-column-header {
         min-height: 0;
         padding: 3px 0;
@@ -1107,17 +1410,22 @@
         align-items: center;
         justify-content: center;
     }
+
     .bingo-game-screen .bingo-number {
         min-height: 0;
         padding: 1px;
         font-size: clamp(1rem, 2.15vh, 1.3rem);
         line-height: 1;
     }
-    .bingo-game-screen .bingo-host-panel { max-height: 100%; }
-    .bingo-game-screen .bingo-host-panel .bingo-winners-panel {
-        overflow-y: auto;
-        flex: 0 1 auto;
+
+    .bingo-game-screen .bingo-host-panel {
+        max-height: 100%;
     }
+
+        .bingo-game-screen .bingo-host-panel .bingo-winners-panel {
+            overflow-y: auto;
+            flex: 0 1 auto;
+        }
 }
 
 /* Narrow screens: controls first, board second, winners last. */
@@ -1127,47 +1435,91 @@
         flex-direction: column;
         align-items: stretch;
     }
-    .bingo-game-screen .bingo-host-panel { display: contents; }
+
+    .bingo-game-screen .bingo-host-panel {
+        display: contents;
+    }
+
     .bingo-game-screen .bingo-controls {
         order: 0;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         margin-bottom: 5px;
     }
-    .bingo-game-screen .bingo-board-container { order: 1; width: 100%; }
-    .bingo-game-screen .bingo-winners-panel { order: 2; width: 100%; }
-    .bingo-game-screen .bingo-number { min-height: 30px; }
+
+    .bingo-game-screen .bingo-board-container {
+        order: 1;
+        width: 100%;
+    }
+
+    .bingo-game-screen .bingo-winners-panel {
+        order: 2;
+        width: 100%;
+    }
+
+    .bingo-game-screen .bingo-number {
+        min-height: 30px;
+    }
 }
 
 @media screen and (max-width: 600px) {
-    .bingo-game-screen .bingo-controls button { font-size: 0.82rem; }
-    .bingo-game-screen .bingo-interval-label { font-size: 0.8rem; }
+    .bingo-game-screen .bingo-controls button {
+        font-size: 0.82rem;
+    }
+
+    .bingo-game-screen .bingo-interval-label {
+        font-size: 0.8rem;
+    }
 }
 
 /* Phase 6: familiar PHA navigation, game-safe links, and instructional guide. */
-.bingo-app { position: relative; }
+.bingo-app {
+    position: relative;
+}
+
 .bingo-site-nav {
     position: absolute;
     top: 8px;
     left: 8px;
     z-index: 2;
 }
-.bingo-site-nav a {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    color: #173d75;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
+
+    .bingo-site-nav a {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        color: #173d75;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .bingo-site-nav img {
+        display: block;
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+    }
+
+    .bingo-site-nav a:hover {
+        text-decoration: underline;
+    }
+
+    .bingo-site-nav a:focus-visible,
+    .bingo-info-footer a:focus-visible,
+    .bingo-info-footer button:focus-visible,
+    .bingo-about-contents a:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 3px;
+    }
+
+.bingo-game-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
-.bingo-site-nav img { display: block; width: 44px; height: 44px; object-fit: contain; }
-.bingo-site-nav a:hover { text-decoration: underline; }
-.bingo-site-nav a:focus-visible,
-.bingo-info-footer a:focus-visible,
-.bingo-info-footer button:focus-visible,
-.bingo-about-contents a:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
-.bingo-game-header-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
 .bingo-options-actions .bingo-help-button,
 .bingo-about-back {
     background: #173d75;
@@ -1180,8 +1532,12 @@
     min-height: 48px;
     font-size: 18px;
 }
-.bingo-options-actions .bingo-help-button:hover,
-.bingo-about-back:hover { background: #285394; }
+
+    .bingo-options-actions .bingo-help-button:hover,
+    .bingo-about-back:hover {
+        background: #285394;
+    }
+
 .bingo-info-footer {
     margin: 28px auto 0;
     padding: 16px 12px 4px;
@@ -1190,42 +1546,151 @@
     text-align: center;
     font-size: 16px;
 }
-.bingo-info-footer nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
-.bingo-info-footer a, .bingo-info-footer button {
-    border: 0;
-    padding: 2px;
-    color: #1d4ed8;
-    background: transparent;
-    text-decoration: none;
-    font: inherit;
-    cursor: pointer;
+
+    .bingo-info-footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .bingo-info-footer a, .bingo-info-footer button {
+        border: 0;
+        padding: 2px;
+        color: #1d4ed8;
+        background: transparent;
+        text-decoration: none;
+        font: inherit;
+        cursor: pointer;
+    }
+
+        .bingo-info-footer a:hover, .bingo-info-footer button:hover {
+            text-decoration: underline;
+        }
+
+.bingo-about-view {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 22px 18px 60px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #1e293b;
 }
-.bingo-info-footer a:hover, .bingo-info-footer button:hover { text-decoration: underline; }
-.bingo-about-view { max-width: 900px; margin: 0 auto; padding: 22px 18px 60px; font-size: 18px; line-height: 1.6; color: #1e293b; }
-.bingo-about-view > header { text-align: center; }
-.bingo-about-view h1 { font-size: clamp(30px, 4vw, 38px); color: #173d75; margin: 10px 0 0; }
-.bingo-about-tagline { font-weight: 700; color: #173d75; margin: 0 0 16px; }
-.bingo-about-view h2 { color: #173d75; font-size: 25px; line-height: 1.25; margin: 0 0 12px; }
-.bingo-about-view h3 { color: #173d75; font-size: 20px; margin: 16px 0 6px; }
-.bingo-about-view p { margin: 10px 0; }
-.bingo-about-view > section { padding: 18px 24px; border: 1px solid #cbd5e1; background: white; border-radius: 10px; margin: 16px 0; scroll-margin-top: 20px; }
-.bingo-about-contents { padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 10px 18px; background: #dfeefb; border-radius: 10px; margin: 22px 0; }
-.bingo-about-contents strong { width: 100%; color: #173d75; }
-.bingo-about-contents a { color: #1d4ed8; }
-.bingo-about-copyright { text-align: center; font-weight: 700; }
-.bingo-about-back { display: block; margin: 18px auto; }
+
+    .bingo-about-view > header {
+        text-align: center;
+    }
+
+    .bingo-about-view h1 {
+        font-size: clamp(30px, 4vw, 38px);
+        color: #173d75;
+        margin: 10px 0 0;
+    }
+
+.bingo-about-tagline {
+    font-weight: 700;
+    color: #173d75;
+    margin: 0 0 16px;
+}
+
+.bingo-about-view h2 {
+    color: #173d75;
+    font-size: 25px;
+    line-height: 1.25;
+    margin: 0 0 12px;
+}
+
+.bingo-about-view h3 {
+    color: #173d75;
+    font-size: 20px;
+    margin: 16px 0 6px;
+}
+
+.bingo-about-view p {
+    margin: 10px 0;
+}
+
+.bingo-about-view > section {
+    padding: 18px 24px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    border-radius: 10px;
+    margin: 16px 0;
+    scroll-margin-top: 20px;
+}
+
+.bingo-about-contents {
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    background: #dfeefb;
+    border-radius: 10px;
+    margin: 22px 0;
+}
+
+    .bingo-about-contents strong {
+        width: 100%;
+        color: #173d75;
+    }
+
+    .bingo-about-contents a {
+        color: #1d4ed8;
+    }
+
+.bingo-about-copyright {
+    text-align: center;
+    font-weight: 700;
+}
+
+.bingo-about-back {
+    display: block;
+    margin: 18px auto;
+}
+
 @media screen and (max-width: 680px) {
-    .bingo-site-nav { top: 4px; left: 4px; }
-    .bingo-site-nav img { width: 32px; height: 32px; }
-    .bingo-site-nav span { display: none; }
-    .bingo-about-view { padding: 10px 0 30px; font-size: 16px; }
-    .bingo-about-view > section { padding: 16px; }
-    .bingo-about-view h2 { font-size: 22px; }
-    .bingo-game-header-actions { gap: 6px; }
-    .bingo-game-header-actions .bingo-options-button { padding: 7px 10px; font-size: 0.9rem; }
+    .bingo-site-nav {
+        top: 4px;
+        left: 4px;
+    }
+
+        .bingo-site-nav img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .bingo-site-nav span {
+            display: none;
+        }
+
+    .bingo-about-view {
+        padding: 10px 0 30px;
+        font-size: 16px;
+    }
+
+        .bingo-about-view > section {
+            padding: 16px;
+        }
+
+        .bingo-about-view h2 {
+            font-size: 22px;
+        }
+
+    .bingo-game-header-actions {
+        gap: 6px;
+    }
+
+        .bingo-game-header-actions .bingo-options-button {
+            padding: 7px 10px;
+            font-size: 0.9rem;
+        }
 }
+
 @media print {
-    .bingo-site-nav, .bingo-info-footer, .bingo-about-view, .bingo-game-header-actions { display: none !important; }
+    .bingo-site-nav, .bingo-info-footer, .bingo-about-view, .bingo-game-header-actions {
+        display: none !important;
+    }
 }
 
 
@@ -1240,31 +1705,79 @@
     color: #173d75;
     font-size: 18px;
 }
-.bingo-backup-card h2 { margin: 0 0 10px; font-size: 25px; }
-.bingo-backup-card > p { margin: 10px 0 14px; line-height: 1.5; }
-.bingo-backup-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.bingo-backup-actions button {
-    min-height: 48px;
-    padding: 12px 20px;
-    background: #173d75;
-    color: #fff;
-    border: 0;
-    border-radius: 7px;
-    font-size: 18px;
+
+    .bingo-backup-card h2 {
+        margin: 0 0 10px;
+        font-size: 25px;
+    }
+
+    .bingo-backup-card > p {
+        margin: 10px 0 14px;
+        line-height: 1.5;
+    }
+
+.bingo-backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+    .bingo-backup-actions button {
+        min-height: 48px;
+        padding: 12px 20px;
+        background: #173d75;
+        color: #fff;
+        border: 0;
+        border-radius: 7px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+        .bingo-backup-actions button:hover:not(:disabled) {
+            background: #285394;
+        }
+
+        .bingo-backup-actions button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+.bingo-backup-file {
+    display: none;
+}
+
+.bingo-backup-card .bingo-backup-success {
+    color: #166534;
     font-weight: 700;
-    cursor: pointer;
 }
-.bingo-backup-actions button:hover:not(:disabled) { background: #285394; }
-.bingo-backup-actions button:disabled { background: #94a3b8; cursor: not-allowed; }
-.bingo-backup-file { display: none; }
-.bingo-backup-card .bingo-backup-success { color: #166534; font-weight: 700; }
-.bingo-backup-card .bingo-backup-note { color: #713f12; font-size: 16px; }
+
+.bingo-backup-card .bingo-backup-note {
+    color: #713f12;
+    font-size: 16px;
+}
+
 @media screen and (max-width: 600px) {
-    .bingo-backup-card { padding: 16px 12px; font-size: 16px; }
-    .bingo-backup-card h2 { font-size: 22px; }
-    .bingo-backup-actions button { font-size: 16px; }
+    .bingo-backup-card {
+        padding: 16px 12px;
+        font-size: 16px;
+    }
+
+        .bingo-backup-card h2 {
+            font-size: 22px;
+        }
+
+    .bingo-backup-actions button {
+        font-size: 16px;
+    }
 }
-@media print { .bingo-backup-card { display: none !important; } }
+
+@media print {
+    .bingo-backup-card {
+        display: none !important;
+    }
+}
 
 /* Phase 8: voice-source selection is an administrative Options setting. */
 .bingo-voice-settings {
@@ -1277,8 +1790,16 @@
     text-align: center;
     font-size: 18px;
 }
-.bingo-voice-settings h2 { margin: 0 0 10px; font-size: 25px; }
-.bingo-voice-settings p { line-height: 1.5; }
+
+    .bingo-voice-settings h2 {
+        margin: 0 0 10px;
+        font-size: 25px;
+    }
+
+    .bingo-voice-settings p {
+        line-height: 1.5;
+    }
+
 .bingo-voice-settings-controls {
     display: flex;
     flex-wrap: wrap;
@@ -1286,40 +1807,84 @@
     align-items: center;
     gap: 12px;
 }
-.bingo-voice-settings-controls label { font-weight: 700; }
-.bingo-voice-settings-controls select {
-    min-height: 48px;
-    padding: 10px 12px;
-    border: 1px solid #94a3b8;
-    border-radius: 7px;
-    font: inherit;
+
+    .bingo-voice-settings-controls label {
+        font-weight: 700;
+    }
+
+    .bingo-voice-settings-controls select {
+        min-height: 48px;
+        padding: 10px 12px;
+        border: 1px solid #94a3b8;
+        border-radius: 7px;
+        font: inherit;
+    }
+
+    .bingo-voice-settings-controls button {
+        min-height: 48px;
+        padding: 12px 20px;
+        background: #173d75;
+        color: white;
+        border: 0;
+        border-radius: 7px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+        .bingo-voice-settings-controls button:hover:not(:disabled) {
+            background: #285394;
+        }
+
+        .bingo-voice-settings-controls button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+.bingo-voice-hint {
+    font-size: 16px;
+    color: #475569;
 }
-.bingo-voice-settings-controls button {
-    min-height: 48px;
-    padding: 12px 20px;
-    background: #173d75;
-    color: white;
-    border: 0;
-    border-radius: 7px;
-    font-size: 18px;
+
+.bingo-voice-warning {
+    color: #9a3412;
     font-weight: 700;
-    cursor: pointer;
 }
-.bingo-voice-settings-controls button:hover:not(:disabled) { background: #285394; }
-.bingo-voice-settings-controls button:disabled { background: #94a3b8; cursor: not-allowed; }
-.bingo-voice-hint { font-size: 16px; color: #475569; }
-.bingo-voice-warning { color: #9a3412; font-weight: 700; }
-.bingo-voice-feedback { color: #173d75; font-weight: 700; }
+
+.bingo-voice-feedback {
+    color: #173d75;
+    font-weight: 700;
+}
+
 @media (max-width: 600px) {
-    .bingo-voice-settings { padding: 16px 12px; font-size: 16px; }
-    .bingo-voice-settings h2 { font-size: 22px; }
-    .bingo-voice-settings-controls button { font-size: 16px; }
+    .bingo-voice-settings {
+        padding: 16px 12px;
+        font-size: 16px;
+    }
+
+        .bingo-voice-settings h2 {
+            font-size: 22px;
+        }
+
+    .bingo-voice-settings-controls button {
+        font-size: 16px;
+    }
 }
-@media print { .bingo-voice-settings { display: none !important; } }
+
+@media print {
+    .bingo-voice-settings {
+        display: none !important;
+    }
+}
 
 /* Phase 9: shortcut on the screen-only card preview toolbar. */
-.bingo-print-actions .bingo-register-preview-button { background-color: #15803d; }
-.bingo-print-actions .bingo-register-preview-button:hover:not(:disabled) { background-color: #166534; }
+.bingo-print-actions .bingo-register-preview-button {
+    background-color: #15803d;
+}
+
+    .bingo-print-actions .bingo-register-preview-button:hover:not(:disabled) {
+        background-color: #166534;
+    }
 
 /* Phase 9: mobile display wake lock settings. */
 .bingo-wake-settings {
@@ -1332,13 +1897,49 @@
     font-size: 18px;
     text-align: center;
 }
-.bingo-wake-settings h2 { margin: 0 0 12px; font-size: 25px; }
-.bingo-wake-settings p { margin: 12px 0 0; line-height: 1.5; }
-.bingo-wake-toggle { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; cursor: pointer; }
-.bingo-wake-toggle input { width: 22px; height: 22px; accent-color: #173d75; }
-.bingo-wake-status { color: #166534; font-weight: 700; }
-@media screen and (max-width: 600px) {
-    .bingo-wake-settings { padding: 16px 12px; font-size: 16px; }
-    .bingo-wake-settings h2 { font-size: 22px; }
+
+    .bingo-wake-settings h2 {
+        margin: 0 0 12px;
+        font-size: 25px;
+    }
+
+    .bingo-wake-settings p {
+        margin: 12px 0 0;
+        line-height: 1.5;
+    }
+
+.bingo-wake-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    cursor: pointer;
 }
-@media print { .bingo-wake-settings { display: none !important; } }
+
+    .bingo-wake-toggle input {
+        width: 22px;
+        height: 22px;
+        accent-color: #173d75;
+    }
+
+.bingo-wake-status {
+    color: #166534;
+    font-weight: 700;
+}
+
+@media screen and (max-width: 600px) {
+    .bingo-wake-settings {
+        padding: 16px 12px;
+        font-size: 16px;
+    }
+
+        .bingo-wake-settings h2 {
+            font-size: 22px;
+        }
+}
+
+@media print {
+    .bingo-wake-settings {
+        display: none !important;
+    }
+}
